@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siklus — UI/UX Design Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700;9..144,900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* ===== app tokens (asli dari main.dart) ===== */
+    --clay:#8F473A;
+    --sage:#5B6F5F;
+    --plum:#74566E;
+    --coral:#E6A090;
+    --paper:#F8F5F0;
+    --ink:#292524;
+    --dark-paper:#1D1B1A;
+    --dark-surface:#292625;
+    --dark-text:#FFF9F4;
+    --dark-muted:#CFC4BD;
+
+    /* ===== token baru (usulan) ===== */
+    --warning:#B45309;
+    --danger:#B91C1C;
+    --fertile:#0E7490;
+    --luteal:#7C3AED;
+    --fertile-dark:#22D3EE;
+    --warning-dark:#F59E0B;
+    --danger-dark:#F87171;
+    --luteal-dark:#A78BFA;
+
+    /* ===== skala review doc ===== */
+    --r-sm:8px;
+    --r-md:14px;
+    --r-lg:22px;
+    --r-phone:40px;
+    --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px;
+    --sp-6:24px; --sp-8:32px; --sp-12:48px; --sp-16:64px;
+    --line:#E4DCD3;
+    --muted:#57514C;
+    --focus:#0E7490;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Public Sans",sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    font-size:16px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  }
+  a{color:var(--clay)}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 var(--sp-6)}
+
+  /* ============ header ============ */
+  .masthead{
+    padding:var(--sp-16) 0 var(--sp-8);
+    border-bottom:2px solid var(--ink);
+    position:relative;
+  }
+  .kicker{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--clay);font-weight:500;margin-bottom:var(--sp-4);
+  }
+  h1{
+    font-family:"Fraunces",serif;
+    font-weight:900;
+    font-size:clamp(44px,7vw,86px);
+    line-height:1.02;
+    letter-spacing:-.02em;
+    max-width:14ch;
+  }
+  h1 em{font-style:italic;font-weight:300;color:var(--clay)}
+  .lede{
+    margin-top:var(--sp-6);
+    max-width:58ch;
+    font-size:18px;
+    color:var(--muted);
+  }
+  .meta{
+    display:flex;flex-wrap:wrap;gap:var(--sp-3);
+    margin-top:var(--sp-6);
+    font-family:"IBM Plex Mono",monospace;font-size:12px;
+  }
+  .meta span{
+    border:1px solid var(--ink);
+    border-radius:999px;
+    padding:4px 12px;
+    background:#fff;
+  }
+
+  /* ============ nav ============ */
+  nav.toc{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb,var(--paper) 88%,transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    margin-bottom:var(--sp-12);
+  }
+  nav.toc ol{
+    list-style:none;display:flex;gap:var(--sp-6);
+    overflow-x:auto;padding:14px 0;
+    font-family:"IBM Plex Mono",monospace;font-size:12.5px;
+    letter-spacing:.04em;
+  }
+  nav.toc a{color:var(--muted);text-decoration:none;white-space:nowrap}
+  nav.toc a:hover{color:var(--clay)}
+
+  /* ============ sections ============ */
+  section{padding-bottom:var(--sp-16)}
+  .sec-head{
+    display:flex;align-items:baseline;gap:var(--sp-4);
+    border-bottom:2px solid var(--ink);
+    padding-bottom:var(--sp-3);
+    margin-bottom:var(--sp-8);
+  }
+  .sec-num{
+    font-family:"Fraunces",serif;font-weight:300;font-style:italic;
+    font-size:52px;color:var(--clay);line-height:1;
+  }
+  h2{
+    font-family:"Fraunces",serif;font-weight:700;
+    font-size:clamp(26px,3.4vw,40px);
+    letter-spacing:-.015em;line-height:1.1;
+  }
+  h3{
+    font-family:"Fraunces",serif;font-weight:700;font-size:22px;
+    margin-bottom:var(--sp-3);
+  }
+  h4{
+    font-size:13px;font-family:"IBM Plex Mono",monospace;
+    text-transform:uppercase;letter-spacing:.12em;
+    color:var(--clay);margin-bottom:var(--sp-2);
+  }
+  p+p{margin-top:var(--sp-3)}
+
+  /* ============ chips ============ */
+  .chip{
+    display:inline-block;font-family:"IBM Plex Mono",monospace;
+    font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+    padding:3px 9px;border-radius:999px;font-weight:500;
+    border:1px solid currentColor;
+  }
+  .chip.fixed{color:#1D6B3A;background:#E3F2E9}
+  .chip.high{color:var(--danger);background:#FBE9E9}
+  .chip.med{color:var(--warning);background:#FBF0E0}
+  .chip.low{color:var(--plum);background:#F1EAF3}
+  .chip.prop{color:var(--fertile);background:#E2F1F5}
+
+  /* ============ palette ============ */
+  .pal-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+    gap:var(--sp-4);
+  }
+  .swatch{
+    border:1px solid var(--line);border-radius:var(--r-md);
+    overflow:hidden;background:#fff;
+  }
+  .swatch .chipbox{height:86px;position:relative}
+  .swatch .chipbox .hex{
+    position:absolute;bottom:8px;right:10px;
+    font-family:"IBM Plex Mono",monospace;font-size:11px;
+    background:rgba(0,0,0,.55);color:#fff;padding:2px 7px;border-radius:5px;
+  }
+  .swatch .info{padding:12px 14px}
+  .swatch .info strong{display:block;font-size:14px}
+  .swatch .info span{font-size:12.5px;color:var(--muted);display:block;margin-top:2px}
+  .badge-new{
+    position:absolute;top:8px;left:10px;
+    font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;
+    background:var(--ink);color:var(--paper);padding:2px 7px;border-radius:5px;
+  }
+
+  .rule-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:var(--sp-4);margin-top:var(--sp-6);
+  }
+  .rule{
+    border-left:4px solid var(--clay);
+    background:#fff;border-radius:0 var(--r-sm) var(--r-sm) 0;
+    padding:14px 16px;font-size:14.5px;
+    box-shadow:0 1px 0 var(--line);
+  }
+  .rule b{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+
+  /* ============ type & metrics ============ */
+  .spec-table{
+    width:100%;border-collapse:collapse;background:#fff;
+    border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;
+    font-size:14.5px;
+  }
+  .spec-table th,.spec-table td{
+    text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);
+    vertical-align:top;
+  }
+  .spec-table th{
+    font-family:"IBM Plex Mono",monospace;font-size:11px;
+    text-transform:uppercase;letter-spacing:.1em;color:var(--muted);
+    background:#F1EBE3;
+  }
+  .spec-table tr:last-child td{border-bottom:none}
+  .spec-table td.mono{font-family:"IBM Plex Mono",monospace;font-size:13px}
+
+  /* ============ benchmark ============ */
+  .bench{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:var(--sp-4);
+  }
+  .bench article{
+    background:#fff;border:1px solid var(--line);border-radius:var(--r-md);
+    padding:18px;position:relative;overflow:hidden;
+  }
+  .bench article::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:5px;
+    background:var(--clay);
+  }
+  .bench article:nth-child(2)::before{background:var(--plum)}
+  .bench article:nth-child(3)::before{background:var(--dark-paper)}
+  .bench article:nth-child(4)::before{background:var(--fertile)}
+  .bench h3{font-size:17px;margin-bottom:6px}
+  .bench p{font-size:13.5px;color:var(--muted)}
+
+  /* ============ screen rows ============ */
+  .screen-row{
+    display:grid;
+    grid-template-columns:minmax(300px,340px) 1fr;
+    gap:var(--sp-8);
+    align-items:start;
+    padding:var(--sp-8) 0;
+    border-bottom:1px dashed var(--line);
+  }
+  .screen-row:nth-child(even){grid-template-columns:1fr minmax(300px,340px)}
+  .screen-row:nth-child(even) .phone-col{order:2}
+  .screen-row:last-child{border-bottom:none}
+
+  .screen-title{
+    display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+    margin-bottom:var(--sp-3);
+  }
+  .screen-title h3{margin:0;font-size:26px}
+  .num-ghost{
+    font-family:"Fraunces",serif;font-style:italic;font-weight:300;
+    font-size:17px;color:var(--clay);
+  }
+  .findings{list-style:none;margin:var(--sp-4) 0}
+  .findings li{
+    display:flex;gap:10px;align-items:baseline;
+    padding:8px 0;border-bottom:1px solid var(--line);
+    font-size:14.5px;
+  }
+  .findings li:last-child{border-bottom:none}
+  .why{
+    background:#fff;border:1px solid var(--line);border-radius:var(--r-md);
+    padding:14px 16px;font-size:14.5px;margin-top:var(--sp-4);
+  }
+  .why b{
+    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--fertile);display:block;margin-bottom:4px;
+  }
+
+  /* ============ phone ============ */
+  .phone-col{position:sticky;top:70px}
+  .phone{
+    width:308px;margin:0 auto;
+    background:#141110;
+    border-radius:var(--r-phone);
+    padding:10px;
+    box-shadow:0 30px 60px -18px rgba(41,37,36,.45),
+               0 4px 14px rgba(41,37,36,.25);
+    position:relative;
+  }
+  .phone::before{
+    content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);
+    width:86px;height:22px;background:#141110;border-radius:14px;z-index:5;
+  }
+  .screen{
+    width:100%;height:640px;border-radius:32px;overflow:hidden;
+    background:var(--paper);position:relative;
+    display:flex;flex-direction:column;
+    font-size:13px;line-height:1.45;color:var(--ink);
+  }
+  .screen.dark{background:var(--dark-paper);color:var(--dark-text)}
+  .statusbar{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:12px 22px 4px;font-size:11px;font-weight:600;flex:0 0 auto;
+  }
+  .screen.dark .statusbar{color:var(--dark-text)}
+  .appbar{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:14px 18px 8px;flex:0 0 auto;
+  }
+  .appbar .brand{
+    font-family:"Fraunces",serif;font-weight:900;font-size:21px;letter-spacing:-.02em;
+  }
+  .appbar .title{font-family:"Fraunces",serif;font-weight:700;font-size:19px}
+  .avatar{
+    width:30px;height:30px;border-radius:50%;
+    background:var(--clay);color:#fff;display:grid;place-items:center;
+    font-size:12px;font-weight:700;
+  }
+  .sbody{flex:1 1 auto;overflow:hidden;padding:6px 18px 16px;position:relative}
+  .navbar{
+    flex:0 0 auto;display:flex;justify-content:space-around;
+    padding:10px 6px 28px;background:#fff;border-top:1px solid var(--line);
+  }
+  .screen.dark .navbar{background:var(--dark-surface);border-color:#3A3533}
+  .navbar .tab{
+    display:flex;flex-direction:column;align-items:center;gap:3px;
+    font-size:10px;color:#9A918A;font-weight:600;
+  }
+  .navbar .tab.on{color:var(--clay)}
+  .navbar .tab svg{width:21px;height:21px}
+
+  /* mock components */
+  .hero{
+    background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);
+    padding:16px 16px 14px;display:flex;justify-content:space-between;
+    gap:10px;align-items:center;
+  }
+  .screen.dark .hero{background:var(--dark-surface);border-color:#3A3533}
+  .hero .lbl{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.04em}
+  .screen.dark .hero .lbl{color:var(--dark-muted)}
+  .hero .big{
+    font-family:"Fraunces",serif;font-weight:900;font-size:27px;line-height:1.1;
+    margin-top:2px;
+  }
+  .phase{
+    display:inline-flex;align-items:center;gap:6px;margin-top:7px;
+    font-size:11.5px;font-weight:700;color:var(--sage);
+    background:#E7EDE8;border-radius:999px;padding:4px 10px;
+  }
+  .phase .dot{width:7px;height:7px;border-radius:50%;background:var(--sage)}
+  .hero .orb{
+    width:52px;height:52px;border-radius:50%;flex:0 0 auto;
+    background:#D5E1D6;display:grid;place-items:center;color:var(--sage);
+  }
+  .hero .orb svg{width:26px;height:26px}
+
+  .dayline{
+    display:flex;justify-content:space-between;align-items:baseline;
+    margin:16px 0 8px;
+  }
+  .dayline .d{font-weight:700;font-size:14.5px}
+  .dayline .s{font-size:11.5px;color:var(--muted)}
+
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;border-radius:999px;font-size:14px;font-weight:700;
+    padding:13px 16px;border:1.5px solid transparent;cursor:pointer;
+    font-family:inherit;
+  }
+  .btn svg{width:17px;height:17px}
+  .btn.fill{background:var(--clay);color:#fff}
+  .btn.outline{background:transparent;color:var(--clay);border-color:var(--clay)}
+  .btn.ghost{background:transparent;color:var(--muted);font-weight:600;padding:10px}
+  .btn.danger{background:var(--danger);color:#fff}
+  .stack>*+*{margin-top:10px}
+
+  .summary{
+    background:#fff;border:1px solid var(--line);border-radius:var(--r-md);
+    padding:12px 14px;margin-top:14px;font-size:12.5px;
+  }
+  .screen.dark .summary{background:var(--dark-surface);border-color:#3A3533}
+  .summary .row{display:flex;justify-content:space-between;padding:3px 0}
+  .summary .row b{font-weight:700}
+
+  .privacy{
+    display:flex;gap:8px;align-items:center;justify-content:center;
+    margin-top:14px;font-size:11px;color:var(--muted);
+  }
+  .privacy svg{width:13px;height:13px;flex:0 0 auto}
+
+  /* calendar */
+  .monthnav{
+    display:flex;justify-content:space-between;align-items:center;
+    margin:4px 0 10px;font-weight:700;font-size:14px;
+  }
+  .monthnav .arrow{
+    width:30px;height:30px;border-radius:50%;border:1px solid var(--line);
+    display:grid;place-items:center;background:#fff;font-size:13px;
+  }
+  .week,.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+  .week span{
+    text-align:center;font-size:10px;font-weight:700;color:var(--muted);
+    padding-bottom:4px;
+  }
+  .cell{
+    height:46px;display:grid;place-items:center;position:relative;
+    font-size:12px;font-weight:600;border-radius:12px;
+  }
+  .cell .cir{
+    width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+    position:relative;z-index:1;
+  }
+  .cell.hist .cir{background:#EFD9E9;color:var(--plum);font-weight:800}
+  .cell.ong .cir{background:var(--clay);color:#fff;font-weight:800}
+  .cell.pred .cir{border:1.5px dashed var(--sage);color:var(--sage)}
+  .cell.fert .cir{background:rgba(14,116,144,.14);color:#0E7490;font-weight:800}
+  .cell.today .cir{border:2px solid var(--ink)}
+  .cell.sel{background:#F1E4E1;border-radius:12px}
+  .cell.empty{visibility:hidden}
+
+  .legend{
+    display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;
+    font-size:10.5px;color:var(--muted);font-weight:600;
+  }
+  .legend i{
+    width:11px;height:11px;border-radius:50%;display:inline-block;
+    margin-right:5px;vertical-align:-1px;
+  }
+
+  .daydetail{
+    background:#fff;border:1px solid var(--line);border-radius:var(--r-md);
+    padding:12px 14px;margin-top:12px;
+  }
+  .screen.dark .daydetail{background:var(--dark-surface);border-color:#3A3533}
+  .daydetail .t{font-weight:800;font-size:13.5px;margin-bottom:6px}
+  .tag{
+    display:inline-block;font-size:10.5px;font-weight:700;border-radius:999px;
+    padding:3px 9px;margin:2px 4px 2px 0;
+  }
+  .tag.clay{background:#F5E3DF;color:var(--clay)}
+  .tag.sage{background:#E7EDE8;color:var(--sage)}
+  .tag.plum{background:#F1EAF3;color:var(--plum)}
+
+  /* stats */
+  .rangechips{display:flex;gap:6px;margin:4px 0 12px}
+  .rangechips span{
+    font-size:11px;font-weight:700;padding:5px 12px;border-radius:999px;
+    border:1px solid var(--line);background:#fff;color:var(--muted);
+  }
+  .rangechips span.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .statgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .stat{
+    background:#fff;border:1px solid var(--line);border-radius:var(--r-md);
+    padding:11px 12px;
+  }
+  .screen.dark .stat{background:var(--dark-surface);border-color:#3A3533}
+  .stat .v{font-family:"Fraunces",serif;font-weight:900;font-size:23px;line-height:1.1}
+  .stat .k{font-size:10.5px;color:var(--muted);font-weight:600;margin-top:2px}
+  .chart{
+    background:#fff;border:1px solid var(--line);border-radius:var(--r-md);
+    padding:13px 14px 10px;margin-top:10px;
+  }
+  .screen.dark .chart{background:var(--dark-surface);border-color:#3A3533}
+  .chart .ct{font-size:11.5px;font-weight:700;margin-bottom:10px}
+  .bars{display:flex;align-items:flex-end;gap:8px;height:86px}
+  .bars .b{flex:1;background:var(--sage);border-radius:5px 5px 0 0;position:relative;opacity:.85}
+  .bars .b span{
+    position:absolute;top:-15px;left:50%;transform:translateX(-50%);
+    font-size:9px;font-weight:700;color:var(--muted);
+  }
+  .bars .b.avg{background:var(--sage)}
+  .xax{display:flex;gap:8px;margin-top:5px}
+  .xax span{flex:1;text-align:center;font-size:8.5px;color:var(--muted)}
+  .note{font-size:10.5px;color:var(--muted);margin-top:8px}
+
+  /* settings */
+  .setgroup{
+    background:#fff;border:1px solid var(--line);border-radius:var(--r-md);
+    overflow:hidden;margin-bottom:10px;
+  }
+  .screen.dark .setgroup{background:var(--dark-surface);border-color:#3A3533}
+  .setrow{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:12px 14px;font-size:13px;border-bottom:1px solid var(--line);
+    gap:10px;
+  }
+  .screen.dark .setrow{border-color:#3A3533}
+  .setrow:last-child{border-bottom:none}
+  .setrow .sub{font-size:11px;color:var(--muted);display:block}
+  .setrow.del{color:var(--danger);font-weight:700}
+  .sw{
+    width:38px;height:22px;border-radius:999px;background:#D8CFC7;
+    position:relative;flex:0 0 auto;
+  }
+  .sw::after{
+    content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;
+    border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);
+  }
+  .sw.on{background:var(--clay)}
+  .sw.on::after{left:19px}
+  .seg{display:flex;background:#EFE8E0;border-radius:999px;padding:2px}
+  .seg span{font-size:10px;font-weight:700;padding:4px 9px;border-radius:999px;color:var(--muted)}
+  .seg span.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+
+  /* dialog */
+  .overlay{
+    position:absolute;inset:0;background:rgba(29,27,26,.55);
+    display:grid;place-items:center;padding:22px;z-index:8;
+  }
+  .dialog{
+    background:var(--paper);border-radius:24px;padding:20px 18px 16px;
+    width:100%;color:var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.35);
+  }
+  .dialog h5{font-family:"Fraunces",serif;font-size:17px;font-weight:700;margin-bottom:8px}
+  .dialog p{font-size:12.5px;color:var(--muted);line-height:1.55}
+  .dialog .acts{display:flex;justify-content:flex-end;gap:6px;margin-top:16px}
+  .dialog .acts span{
+    font-size:12.5px;font-weight:700;padding:8px 14px;border-radius:999px;
+  }
+  .dialog .acts .cancel{color:var(--muted)}
+  .dialog .acts .ok{background:var(--danger);color:#fff}
+
+  /* sheets */
+  .sheet{
+    position:absolute;left:0;right:0;bottom:0;background:var(--paper);
+    border-radius:26px 26px 0 0;padding:10px 18px 18px;z-index:7;
+    box-shadow:0 -18px 40px rgba(41,37,36,.22);max-height:88%;
+    display:flex;flex-direction:column;color:var(--ink);
+  }
+  .handle{width:38px;height:4px;border-radius:4px;background:#D8CFC7;margin:2px auto 12px}
+  .sheet h5{font-family:"Fraunces",serif;font-size:19px;font-weight:900}
+  .sheet .sub{font-size:11.5px;color:var(--muted);margin:2px 0 12px}
+  .seclbl{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--clay);margin:10px 0 6px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chips .c{
+    font-size:12px;font-weight:700;padding:7px 13px;border-radius:999px;
+    border:1.5px solid var(--line);background:#fff;color:var(--muted);
+  }
+  .chips .c.on{background:#F5E3DF;border-color:var(--clay);color:var(--clay)}
+  .chips .c.on.sagec{background:#E7EDE8;border-color:var(--sage);color:var(--sage)}
+  .switchrow{
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:13px;font-weight:700;margin-top:10px;
+  }
+  .slider{
+    height:34px;display:flex;align-items:center;gap:8px;font-size:11px;
+    color:var(--muted);font-weight:600;
+  }
+  .track{flex:1;height:5px;border-radius:99px;background:#E4DCD3;position:relative}
+  .track::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:62%;
+    background:var(--clay);border-radius:99px;
+  }
+  .track::after{
+    content:"";position:absolute;left:62%;top:50%;width:17px;height:17px;
+    border-radius:50%;background:var(--clay);transform:translate(-50%,-50%);
+    box-shadow:0 1px 4px rgba(0,0,0,.3);
+  }
+  .track.off{opacity:.45}
+  .track.off::before{width:0}
+  .track.off::after{left:0;background:#B9B0A8}
+  .sleepval{width:46px;text-align:right;font-weight:800;color:var(--ink);font-size:12px}
+  .savebar{margin-top:12px}
+
+  /* callout */
+  .callout{
+    position:absolute;z-index:9;width:24px;height:24px;border-radius:50%;
+    background:var(--ink);color:var(--paper);font-family:"IBM Plex Mono",monospace;
+    font-size:12px;font-weight:600;display:grid;place-items:center;
+    box-shadow:0 0 0 3px rgba(41,37,36,.25);
+  }
+
+  /* welcome */
+  .welcome{
+    flex:1;display:flex;flex-direction:column;justify-content:center;
+    align-items:center;text-align:center;padding:0 26px 40px;
+    background:
+      radial-gradient(120% 80% at 50% 0%,#F3E3DE 0%,transparent 60%),
+      var(--paper);
+  }
+  .mark{
+    width:74px;height:74px;border-radius:50%;background:var(--clay);
+    display:grid;place-items:center;color:#fff;margin-bottom:18px;
+    box-shadow:0 12px 28px -8px rgba(143,71,58,.55);
+  }
+  .mark svg{width:36px;height:36px}
+  .welcome .word{font-family:"Fraunces",serif;font-weight:900;font-size:44px;letter-spacing:-.03em}
+  .welcome .tag{font-size:13.5px;color:var(--muted);margin:8px 0 30px;line-height:1.55;background:none;padding:0;font-weight:400}
+  .welcome .stack{width:100%}
+  .splash{
+    flex:1;display:flex;flex-direction:column;gap:16px;
+    align-items:center;justify-content:center;background:var(--paper);
+  }
+  .spin{
+    width:34px;height:34px;border-radius:50%;
+    border:3.5px solid #E4DCD3;border-top-color:var(--clay);
+    animation:sp .8s linear infinite;
+  }
+  @keyframes sp{to{transform:rotate(360deg)}}
+
+  /* onboarding */
+  .dots{display:flex;gap:5px;justify-content:center;margin:6px 0 18px}
+  .dots i{width:7px;height:7px;border-radius:50%;background:#D8CFC7}
+  .dots i.on{background:var(--clay);width:20px;border-radius:99px}
+  .ob-title{font-family:"Fraunces",serif;font-weight:900;font-size:24px;line-height:1.15;text-align:center}
+  .ob-sub{font-size:12.5px;color:var(--muted);text-align:center;margin:6px 0 20px}
+  .field{
+    background:#fff;border:1.5px solid var(--line);border-radius:var(--r-md);
+    padding:13px 14px;font-size:13.5px;font-weight:600;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .field .ph{color:#A79E97;font-weight:500}
+  .opt{
+    background:#fff;border:1.5px solid var(--line);border-radius:var(--r-md);
+    padding:13px 14px;font-size:13.5px;font-weight:600;margin-top:8px;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .opt.on{border-color:var(--clay);background:#F5E3DF;color:var(--clay)}
+  .ob-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:16px}
+
+  /* dark hero bits */
+  .screen.dark .phase{background:#2F3D33;color:#A8C6B0}
+  .screen.dark .phase .dot{background:#A8C6B0}
+  .screen.dark .hero .orb{background:#2F3D33;color:#A8C6B0}
+  .screen.dark .btn.fill{background:var(--coral);color:var(--ink)}
+  .screen.dark .btn.outline{color:var(--coral);border-color:var(--coral)}
+  .screen.dark .btn.ghost{color:var(--dark-muted)}
+  .screen.dark .cell.hist .cir{background:#4A3344;color:#D0B4CA}
+  .screen.dark .cell.ong .cir{background:var(--coral);color:var(--ink)}
+  .screen.dark .cell.pred .cir{border-color:#AAC6AE;color:#AAC6AE}
+  .screen.dark .cell.fert .cir{background:rgba(34,211,238,.16);color:#22D3EE;font-weight:800}
+  .screen.dark .cell.today .cir{border-color:var(--dark-text)}
+  .screen.dark .rangechips span{background:var(--dark-surface);border-color:#3A3533;color:var(--dark-muted)}
+  .screen.dark .rangechips span.on{background:var(--coral);color:var(--ink);border-color:var(--coral)}
+  .screen.dark .seg{background:#3A3533}
+  .screen.dark .seg span.on{background:var(--dark-surface);color:var(--dark-text)}
+  .screen.dark .monthnav .arrow{background:var(--dark-surface);border-color:#3A3533;color:var(--dark-text)}
+  .screen.dark .legend,.screen.dark .note,.screen.dark .dayline .s{color:var(--dark-muted)}
+  .screen.dark .stat .k{color:var(--dark-muted)}
+  .screen.dark .btn.danger{background:var(--danger-dark);color:#292524}
+  .screen.dark .setrow.del{color:var(--danger-dark)}
+  .screen.dark .chips .c{background:var(--dark-surface);border-color:#3A3533;color:var(--dark-muted)}
+  .screen.dark .chips .c.on{background:#4A3330;border-color:var(--coral);color:var(--coral)}
+  .screen.dark .sheet{background:var(--dark-surface);color:var(--dark-text)}
+  .screen.dark .handle{background:#4A4441}
+  .screen.dark .field,.screen.dark .opt{background:var(--dark-paper);border-color:#3A3533;color:var(--dark-text)}
+  .screen.dark .track{background:#3A3533}
+  .screen.dark .track::before,.screen.dark .track::after{background:var(--coral)}
+  .screen.dark .sleepval{color:var(--dark-text)}
+  .screen.dark .seclbl{color:var(--coral)}
+  .screen.dark .setrow .sub{color:var(--dark-muted)}
+
+  /* roadmap */
+  .road{counter-reset:r;list-style:none}
+  .road li{
+    counter-increment:r;position:relative;
+    padding:18px 18px 18px 74px;border-bottom:1px solid var(--line);
+    font-size:15px;
+  }
+  .road li:last-child{border-bottom:none}
+  .road li::before{
+    content:counter(r,decimal-leading-zero);
+    position:absolute;left:14px;top:16px;
+    font-family:"Fraunces",serif;font-style:italic;font-weight:300;
+    font-size:30px;color:var(--clay);line-height:1;
+  }
+  .road b{display:block;font-size:15.5px;margin-bottom:3px}
+  .road span{color:var(--muted);font-size:13.5px}
+
+  footer{
+    border-top:2px solid var(--ink);padding:var(--sp-8) 0 var(--sp-12);
+    font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  }
+
+  /* responsive */
+  @media (max-width:900px){
+    .screen-row,.screen-row:nth-child(even){grid-template-columns:1fr}
+    .screen-row:nth-child(even) .phone-col{order:0}
+    .phone-col{position:static}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .spin{animation:none}
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="kicker">Design review · Siklus MVP</p>
+    <h1>Setiap layar, <em>dibuat enak</em> dipakai &amp; dilihat.</h1>
+    <p class="lede">
+      Review UI/UX menyeluruh untuk aplikasi pencatat siklus haid <strong>Siklus</strong> —
+      temuan prioritas, perbaikan yang sudah masuk, arah desain baru per layar,
+      dan sistem warna yang tegas: merah hanya untuk menstruasi, cyan untuk fase subur,
+      amber untuk peringatan, merah murni untuk aksi destruktif.
+    </p>
+    <div class="meta">
+      <span>10 temuan · 11 fix masuk</span>
+      <span>8 layar didesain ulang</span>
+      <span>light + dark mode</span>
+      <span>WCAG 2.2 AA</span>
+      <span>Flutter · Material 3</span>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Daftar isi">
+    <ol>
+      <li><a href="#s1">01 — Design system</a></li>
+      <li><a href="#s2">02 — Benchmark</a></li>
+      <li><a href="#s3">03 — Per layar</a></li>
+      <li><a href="#s4">04 — Dark mode</a></li>
+      <li><a href="#s5">05 — Backlog</a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+  <!-- ================= 01 DESIGN SYSTEM ================= -->
+  <section id="s1">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2>Design system &amp; color palette</h2>
+    </div>
+
+      <h3>Palet inti (sudah dipakai di app)</h3>
+      <p style="max-width:64ch;color:var(--muted);font-size:15px">
+        Warm earth — clay terracotta sebagai jiwa aplikasi, sage untuk prediksi/alami,
+        plum untuk riwayat, kertas hangat sebagai kanvas. Palet ini sudah konsisten dan
+        punya karakter; yang kurang adalah <em>token semantik</em> untuk status.
+      </p>
+
+      <div class="pal-grid" style="margin-top:20px">
+        <div class="swatch"><div class="chipbox" style="background:#8F473A"><span class="hex">#8F473A</span></div>
+          <div class="info"><strong>Clay — primary</strong><span>Tombol utama, menstruasi aktif, brand</span></div></div>
+        <div class="swatch"><div class="chipbox" style="background:#E6A090"><span class="hex">#E6A090</span></div>
+          <div class="info"><strong>Soft Coral — primary dark</strong><span>Aksen di tema gelap, pengganti clay</span></div></div>
+        <div class="swatch"><div class="chipbox" style="background:#5B6F5F"><span class="hex">#5B6F5F</span></div>
+          <div class="info"><strong>Sage — sekunder</strong><span>Fase subur/prediksi, ikon alami</span></div></div>
+        <div class="swatch"><div class="chipbox" style="background:#74566E"><span class="hex">#74566E</span></div>
+          <div class="info"><strong>Plum — riwayat</strong><span>Hari haid lampau, data historis</span></div></div>
+        <div class="swatch"><div class="chipbox" style="background:#F8F5F0;border-bottom:1px solid var(--line)"><span class="hex">#F8F5F0</span></div>
+          <div class="info"><strong>Paper — surface</strong><span>Latar terang, kartu putih di atasnya</span></div></div>
+        <div class="swatch"><div class="chipbox" style="background:#292524"><span class="hex">#292524</span></div>
+          <div class="info"><strong>Ink — teks</strong><span>Teks utama, outline "hari ini"</span></div></div>
+        <div class="swatch"><div class="chipbox" style="background:#1D1B1A"><span class="hex">#1D1B1A</span></div>
+          <div class="info"><strong>Dark Paper</strong><span>Latar mode gelap</span></div></div>
+        <div class="swatch"><div class="chipbox" style="background:#292625"><span class="hex">#292625</span></div>
+          <div class="info"><strong>Dark Surface</strong><span>Kartu &amp; input di mode gelap</span></div></div>
+      </div>
+
+      <h3 style="margin-top:36px">Token semantik baru</h3>
+      <p style="max-width:64ch;color:var(--muted);font-size:15px">
+        Empat warna status yang selama ini dipakai "seadanya". Setiap hue punya satu makna —
+        supaya pengguna membaca layar tanpa harus membaca teks.
+      </p>
+
+      <div class="pal-grid" style="margin-top:20px">
+        <div class="swatch"><div class="chipbox" style="background:#B45309"><span class="hex">#B45309</span><span class="badge-new">BARU</span></div>
+          <div class="info"><strong>Warning</strong><span>Siklus melewati perkiraan, pengingat, data lama</span></div></div>
+        <div class="swatch"><div class="chipbox" style="background:#B91C1C"><span class="hex">#B91C1C</span><span class="badge-new">BARU</span></div>
+          <div class="info"><strong>Danger</strong><span>Hapus permanen, error — TIDAK dipakai untuk haid</span></div></div>
+        <div class="swatch"><div class="chipbox" style="background:#0E7490"><span class="hex">#0E7490</span><span class="badge-new">BARU</span></div>
+          <div class="info"><strong>Fertile — terang</strong><span>Jendela subur, fase ovulasi (hue terpisah dari merah)</span></div></div>
+        <div class="swatch"><div class="chipbox" style="background:#22D3EE"><span class="hex">#22D3EE</span><span class="badge-new">DARK</span></div>
+          <div class="info"><strong>Fertile — gelap</strong><span>Variasi kontras tinggi untuk latar #1D1B1A</span></div></div>
+        <div class="swatch"><div class="chipbox" style="background:#7C3AED"><span class="hex">#7C3AED</span><span class="badge-new">BARU</span></div>
+          <div class="info"><strong>Luteal</strong><span>Fase pasca-ovulasi (opsional, chart &amp; detail)</span></div></div>
+        <div class="swatch"><div class="chipbox" style="background:#F59E0B"><span class="hex">#F59E0B</span><span class="badge-new">DARK</span></div>
+          <div class="info"><strong>Warning — gelap</strong><span>Variasi amber di dark surface</span></div></div>
+        <div class="swatch"><div class="chipbox" style="background:#F87171"><span class="hex">#F87171</span><span class="badge-new">DARK</span></div>
+          <div class="info"><strong>Danger — gelap</strong><span>Variasi merah terang di dark surface</span></div></div>
+        <div class="swatch"><div class="chipbox" style="background:#A78BFA"><span class="hex">#A78BFA</span><span class="badge-new">DARK</span></div>
+          <div class="info"><strong>Luteal — gelap</strong><span>Variasi violet di dark surface</span></div></div>
+      </div>
+
+      <div class="rule-grid">
+        <div class="rule"><b>Aturan 1 — merah = menstruasi</b>
+          Coral/clay hanya untuk haid. Error &amp; hapus data pakai merah murni (#B91C1C),
+          jadi pengguna tak lagi bingung "merah ini bahaya atau haid?".</div>
+        <div class="rule"><b>Aturan 2 — prediksi vs kenyataan</b>
+          Kenyataan = warna solid. Perkiraan = alpha rendah + border (dashed untuk hari,
+          solid tipis untuk fase). Konsisten di kalender, legenda, dan ringkasan.</div>
+        <div class="rule"><b>Aturan 3 — fase subur beda hue</b>
+          Fase subur &amp; ovulasi pakai cyan (#0E7490), bukan varian merah —
+          terbaca sekilas tanpa teks, khususnya di mode gelap.</div>
+        <div class="rule"><b>Aturan 4 — destruktif = konfirmasi ganda</b>
+          Aksi merah murni selalu lewat dialog jujur yang menyebut
+          "permanen" dan "tidak bisa dibatalkan".</div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:36px">
+        <div>
+          <h4>Tipografi</h4>
+          <table class="spec-table">
+            <tr><th>Peran</th><th>Spesifikasi</th></tr>
+            <tr><td>Display / angka besar</td><td class="mono">Fraunces 900 · 27–44px · -2% tracking</td></tr>
+            <tr><td>Judul layar</td><td class="mono">Fraunces 700 · 19–26px</td></tr>
+            <tr><td>Body app (Flutter)</td><td class="mono">Body Medium 14–15px · 1.45 lh</td></tr>
+            <tr><td>Caption / label</td><td class="mono">11–12.5px · 600 · muted</td></tr>
+            <tr><td>Chip / badge</td><td class="mono">11–12px · 700 · radius 999</td></tr>
+          </table>
+          <p class="note">Di Flutter: pertahankan default Material (Roboto) untuk body,
+          tambahkan <span style="font-family:'IBM Plex Mono',monospace">fontFamilyFraunces</span> (Google Fonts)
+          khusus untuk angka hero &amp; judul — kontras display/body adalah identitas visualnya.</p>
+        </div>
+        <div>
+          <h4>Spacing, radius &amp; sentuh</h4>
+          <table class="spec-table">
+            <tr><th>Token</th><th>Nilai</th></tr>
+            <tr><td>Skala spasi</td><td class="mono">4 · 8 · 12 · 16 · 24 · 32 · 48</td></tr>
+            <tr><td>Radius kartu</td><td class="mono">14–22px</td></tr>
+            <tr><td>Radius tombol</td><td class="mono">999 (pill)</td></tr>
+            <tr><td>Touch target minimum</td><td class="mono">44×44px — sel kalender 46px tinggi</td></tr>
+            <tr><td>Tinggi tombol utama</td><td class="mono">52px</td></tr>
+            <tr><td>Lebar konten</td><td class="mono">padding 18–20px per sisi</td></tr>
+          </table>
+          <p class="note">Setiap sel kalender kini punya area sentuh penuh (lebar sel × 46px tinggi),
+          bukan cuma lingkaran 34px di tengahnya — jempol pengguna nggak pernah meleset.</p>
+        </div>
+      </div>
+  </section>
+
+  <!-- ================= 02 BENCHMARK ================= -->
+  <section id="s2">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2>Benchmark aplikasi sejenis</h2>
+    </div>
+    <div class="bench">
+      <article>
+        <h3>Clue</h3>
+        <p><strong>Diambil:</strong> tipografi editorial berani, data jujur tanpa disembunyikan,
+        merah-ungu sebagai identitas kuat. Siklus memakai pendekatan sama: clay sebagai identitas,
+        angka hero besar.</p>
+      </article>
+      <article>
+        <h3>Flo</h3>
+        <p><strong>Diambil:</strong> hero card ringkas + fase sebagai label singkat,
+        bukan paragraf. Fix "Fase belum dihitung" mengikuti pola ini — satu chip, satu jawaban.</p>
+      </article>
+      <article>
+        <h3>Stardust</h3>
+        <p><strong>Diambil:</strong> dark mode first-class — surface bertingkat
+        (dark paper → dark surface → border #3A3533), bukan sekadar membalik warna terang.</p>
+      </article>
+      <article>
+        <h3>Natural Cycles</h3>
+        <p><strong>Diambil:</strong> kontrast prediksi vs kenyataan. Kenyataan selalu solid,
+        prediksi selalu outline/dashed — aturan yang kini konsisten di kalender &amp; legenda.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= 03 PER LAYAR ================= -->
+  <section id="s3">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2>Desain per layar</h2>
+    </div>
+    <p style="max-width:64ch;color:var(--muted);font-size:15px;margin-bottom:8px">
+      Delapan mockup di bawah adalah arah visual final: tiap temuan ditandai statusnya
+      (<span class="chip fixed">fixed</span> sudah masuk kode ·
+      <span class="chip prop">proposed</span> usulan lanjutan),
+      lengkap dengan alasan UX-nya.
+    </p>
+
+    <!-- ---------- 01 welcome / splash ---------- -->
+    <div class="screen-row">
+      <div class="phone-col">
+        <div class="phone">
+          <div class="screen">
+            <div class="statusbar"><span>9:41</span><span>●●● ᯤ ▮</span></div>
+            <div class="welcome">
+              <div class="mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-4 4-7 7.5-7 11a7 7 0 0 0 14 0c0-3.5-3-7-7-11z"/></svg>
+              </div>
+              <div class="word">Siklus</div>
+              <p class="tag">Catatan haid &amp; kesehatanmu —<br>tersimpan di perangkat, tanpa akun.</p>
+              <div class="stack">
+                <button class="btn fill" type="button">Mulai tanpa akun</button>
+                <button class="btn ghost" type="button">Pulihkan dari cadangan</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="notes">
+        <div class="screen-title">
+          <span class="num-ghost">layar 01</span>
+          <h3>Splash &amp; Welcome</h3>
+          <span class="chip high">HIGH</span><span class="chip fixed">fixed</span>
+        </div>
+        <p>Gerbang baru <strong><code>_restored</code></strong>: aplikasi menampilkan splash
+        sampai restore database selesai. User lama langsung mendarat di Ringkasan —
+        welcome hanya untuk pendaftar baru.</p>
+        <ul class="findings">
+          <li><span class="chip high">HIGH</span> <span>Flash welcome ke user lama: <code>_onboarded</code> default <code>false</code> sementara restore async → welcome/onboarding muncul sesaat.</span></li>
+          <li><span class="chip fixed">FIX</span> <span>Splash (spinner) menahan layar sampai <code>_restoreLocalData()</code> selesai, lalu <code>setState</code> membuka screen yang benar.</span></li>
+          <li><span class="chip fixed">FIX</span> <span>Jalur error restore juga membuka UI (dengan pesan), bukan menggantung di splash.</span></li>
+        </ul>
+        <div class="why"><b>Prinsip UX</b>
+          First impression harus stabil. Layar kosong/berputar sebentar lebih baik daripada
+          "berpindah halaman sendiri" yang membuat pengguna ragu aplikasinya bermasalah.</div>
+      </div>
+    </div>
+
+    <!-- ---------- 02 onboarding ---------- -->
+    <div class="screen-row">
+      <div class="phone-col">
+        <div class="phone">
+          <div class="screen">
+            <div class="statusbar"><span>9:41</span><span>●●● ᯤ ▮</span></div>
+            <div class="sbody" style="display:flex;flex-direction:column;padding-top:14px">
+              <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+              <div class="ob-title">Kapan haid terakhir dimulai?</div>
+              <p class="ob-sub">Pilihanmu bisa diubah kapan saja di Pengaturan.</p>
+              <div class="field"><span>14 November 2026</span><span aria-hidden="true">📅</span></div>
+              <div class="opt on"><span>Belum ingat tanggal pastinya</span><span aria-hidden="true">✓</span></div>
+              <div class="opt"><span>Siklus saya tidak teratur</span></div>
+              <div class="ob-foot">
+                <button class="btn ghost" type="button" style="width:auto">Kembali</button>
+                <button class="btn fill" type="button" style="width:auto;padding:12px 30px">Lanjut</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="notes">
+        <div class="screen-title">
+          <span class="num-ghost">layar 02</span>
+          <h3>Onboarding</h3>
+          <span class="chip low">LOW</span><span class="chip prop">proposed</span>
+        </div>
+        <p>Alur 5 langkah dengan progres terlihat, satu pertanyaan per layar,
+        dan jalan keluar yang selalu aman ("Lewati" tidak mengunci fitur apa pun).</p>
+        <ul class="findings">
+          <li><span class="chip prop">PROPOSED</span> <span>Progres berupa dot panjang-aktif (bukan angka "2/5") — mengurangi rasa "masih lama".</span></li>
+          <li><span class="chip prop">PROPOSED</span> <span>Setiap pilihan punya jawaban "Belum ingat" — tidak ada layar yang memaksa data yang pengguna tak tahu.</span></li>
+          <li><span class="chip prop">PROPOSED</span> <span>Tombol "Kembali" di kiri selalu ada; navigasi tak pernah jalan buntu.</span></li>
+        </ul>
+        <div class="why"><b>Prinsip UX</b>
+          Onboarding kesehatan rawan membuat pengguna merasa "diinterogasi".
+          Satu pertanyaan + jalan keluar + janji "bisa diubah" menurunkan kecemasan pengisian.</div>
+      </div>
+    </div>
+
+    <!-- ---------- 03 home ---------- -->
+    <div class="screen-row">
+      <div class="phone-col">
+        <div class="phone">
+          <div class="screen">
+            <div class="statusbar"><span>9:41</span><span>●●● ᯤ ▮</span></div>
+            <div class="appbar">
+              <span class="brand">Siklus</span>
+              <span class="avatar" aria-hidden="true">A</span>
+            </div>
+            <div class="sbody">
+              <div class="hero">
+                <div>
+                  <div class="lbl">Siklus hari ini</div>
+                  <div class="big">Hari ke-14 dari ±28 hari</div>
+                  <span class="phase"><span class="dot"></span>Fase subur · perkiraan</span>
+                  <div style="font-size:11.5px;color:var(--muted);margin-top:5px">Peluang konsepsi paling tinggi dalam beberapa hari ke depan.</div>
+                </div>
+                <div class="orb" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3c-4 4-7 7.5-7 11a7 7 0 0 0 14 0c0-3.5-3-7-7-11z"/></svg>
+                </div>
+              </div>
+
+              <div class="dayline">
+                <span class="d">Sabtu, 14 November</span>
+                <span class="s">Belum ada catatan</span>
+              </div>
+
+              <div class="summary">
+                <div class="row"><b style="color:var(--clay)">Haid diperkirakan dalam 15 hari</b></div>
+                <div class="row"><span>29 November – 3 Desember</span></div>
+                <div class="row"><b style="color:#0E7490">Masa subur: 10 – 15 November (perkiraan)</b></div>
+              </div>
+
+              <div class="stack">
+                <button class="btn fill" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+                  Catat hari ini
+                </button>
+                <button class="btn outline" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c-4 4-7 7.5-7 11a7 7 0 0 0 14 0c0-3.5-3-7-7-11z"/></svg>
+                  Haid mulai
+                </button>
+                <button class="btn ghost" type="button">Catatan lengkap ›</button>
+              </div>
+
+              <div class="privacy">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                Tersimpan lokal · tidak dikirim ke mana pun
+              </div>
+            </div>
+            <div class="navbar" role="navigation" aria-label="Navigasi utama">
+              <span class="tab on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Ringkasan</span>
+              <span class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Kalender</span>
+              <span class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Statistik</span>
+              <span class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 1-.1 1.2l2 1.6-2 3.4-2.4-1a7 7 0 0 1-2 1.2L14 21h-4l-.5-2.6a7 7 0 0 1-2-1.2l-2.4 1-2-3.4 2-1.6A7 7 0 0 1 5 12c0-.4 0-.8.1-1.2l-2-1.6 2-3.4 2.4 1a7 7 0 0 1 2-1.2L10 3h4l.5 2.6a7 7 0 0 1 2 1.2l2.4-1 2 3.4-2 1.6c.1.4.1.8.1 1.2z"/></svg>Atur</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="notes">
+        <div class="screen-title">
+          <span class="num-ghost">layar 03</span>
+          <h3>Ringkasan — Hari Ini</h3>
+          <span class="chip high">HIGH</span><span class="chip fixed">fixed</span>
+        </div>
+        <p>Satu layar, tiga keputusan: <em>apa fase saya</em>, <em>sudah catat belum</em>,
+        <em>mau catat yang mana</em>. Urutan CTA kini mengikuti frekuensi pemakaian.</p>
+        <ul class="findings">
+          <li><span class="chip high">HIGH</span> <span>Hero "Fase belum dihitung" padahal data siklus ada → kini <code>_phaseLabel()</code> menampilkan menstruasi / pra-ovulasi / subur (perkiraan) / pasca-ovulasi.</span></li>
+          <li><span class="chip fixed">FIX</span> <span>Urutan CTA: <strong>Catat hari ini</strong> (harian) → <strong>Haid mulai</strong> (sesekali) → <strong>Catatan lengkap</strong> (jarang). Sebelumnya "Haid mulai" tersembunyi di bawah.</span></li>
+          <li><span class="chip fixed">FIX</span> <span>Chip quick-log <code>selectedColor</code> kini pakai <code>_accentFor()</code> — konsisten di dark mode (sebelumnya hardcode clay transparan).</span></li>
+          <li><span class="chip fixed">FIX</span> <span>Hero kini menampilkan <strong>"Hari ke-N dari ±M hari"</strong> plus kalimat fase (<code>_phaseExplanation()</code>) — posisi siklus terbaca tanpa hitung sendiri.</span></li>
+          <li><span class="chip fixed">FIX</span> <span>Kartu prediksi: <strong>countdown</strong> ("Haid diperkirakan dalam X hari") + baris <strong>"Masa subur: X – Y (perkiraan)"</strong> warna fertile di bawah rentang tanggal.</span></li>
+          <li><span class="chip fixed">FIXED</span> <span>Fase subur memakai dot + label hijau-toska; saat menstruasi chip berubah ke clay. Warna membaca fase sebelum teks.</span></li>
+        </ul>
+        <div class="why"><b>Prinsip UX</b>
+          Hierarki tombol = hierarki frekuensi. Tombol yang paling sering dipakai berada di posisi
+          paling mudah dijangkau ibu jari (sepertiga bawah layar), tanpa perlu menggulir.</div>
+      </div>
+    </div>
+
+    <!-- ---------- 04 calendar ---------- -->
+    <div class="screen-row">
+      <div class="phone-col">
+        <div class="phone">
+          <div class="screen">
+            <div class="statusbar"><span>9:41</span><span>●●● ᯤ ▮</span></div>
+            <div class="appbar"><span class="title">Kalender</span><span class="avatar" aria-hidden="true">A</span></div>
+            <div class="sbody">
+              <div class="monthnav">
+                <span class="arrow" aria-hidden="true">‹</span>
+                <span>November 2026</span>
+                <span class="arrow" aria-hidden="true">›</span>
+              </div>
+              <div class="week" aria-hidden="true">
+                <span>M</span><span>S</span><span>S</span><span>R</span><span>K</span><span>J</span><span>S</span>
+              </div>
+              <div class="cal" role="grid" aria-label="Kalender November 2026">
+                <div class="cell empty"><span class="cir"></span></div>
+                <div class="cell empty"><span class="cir"></span></div>
+                <div class="cell empty"><span class="cir"></span></div>
+                <div class="cell empty"><span class="cir"></span></div>
+                <div class="cell empty"><span class="cir"></span></div>
+                <div class="cell hist"><span class="cir">1</span></div>
+                <div class="cell hist"><span class="cir">2</span></div>
+                <div class="cell hist"><span class="cir">3</span></div>
+                <div class="cell hist"><span class="cir">4</span></div>
+                <div class="cell hist"><span class="cir">5</span></div>
+                <div class="cell"><span class="cir">6</span></div>
+                <div class="cell"><span class="cir">7</span></div>
+                <div class="cell"><span class="cir">8</span></div>
+                <div class="cell"><span class="cir">9</span></div>
+                <div class="cell fert"><span class="cir">10</span></div>
+                <div class="cell fert"><span class="cir">11</span></div>
+                <div class="cell fert"><span class="cir">12</span></div>
+                <div class="cell fert"><span class="cir">13</span></div>
+                <div class="cell today sel"><span class="cir">14</span></div>
+                <div class="cell fert"><span class="cir">15</span></div>
+                <div class="cell"><span class="cir">16</span></div>
+                <div class="cell"><span class="cir">17</span></div>
+                <div class="cell"><span class="cir">18</span></div>
+                <div class="cell"><span class="cir">19</span></div>
+                <div class="cell"><span class="cir">20</span></div>
+                <div class="cell"><span class="cir">21</span></div>
+                <div class="cell"><span class="cir">22</span></div>
+                <div class="cell"><span class="cir">23</span></div>
+                <div class="cell"><span class="cir">24</span></div>
+                <div class="cell"><span class="cir">25</span></div>
+                <div class="cell"><span class="cir">26</span></div>
+                <div class="cell"><span class="cir">27</span></div>
+                <div class="cell"><span class="cir">28</span></div>
+                <div class="cell pred"><span class="cir">29</span></div>
+                <div class="cell pred"><span class="cir">30</span></div>
+                <div class="cell empty"><span class="cir"></span></div>
+              </div>
+              <div class="legend">
+                <span><i style="background:#8F473A"></i>Haid</span>
+                <span><i style="background:#EFD9E9"></i>Riwayat</span>
+                <span><i style="border:1.5px dashed #5B6F5F"></i>Perkiraan</span>
+                <span><i style="background:#0E7490"></i>Masa subur</span>
+                <span><i style="border:2px solid #292524"></i>Hari ini</span>
+              </div>
+              <div class="daydetail">
+                <div class="t">14 November 2026</div>
+                <span class="tag clay">Hari ke-14</span>
+                <span class="tag sage">Fase subur (perkiraan)</span>
+                <span class="tag plum">Kram · tidur 7,5 jam</span>
+              </div>
+            </div>
+            <div class="navbar" role="navigation" aria-label="Navigasi utama">
+              <span class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Ringkasan</span>
+              <span class="tab on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Kalender</span>
+              <span class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Statistik</span>
+              <span class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 1-.1 1.2l2 1.6-2 3.4-2.4-1a7 7 0 0 1-2 1.2L14 21h-4l-.5-2.6a7 7 0 0 1-2-1.2l-2.4 1-2-3.4 2-1.6A7 7 0 0 1 5 12c0-.4 0-.8.1-1.2l-2-1.6 2-3.4 2.4 1a7 7 0 0 1 2-1.2L10 3h4l.5 2.6a7 7 0 0 1 2 1.2l2.4-1 2 3.4-2 1.6c.1.4.1.8.1 1.2z"/></svg>Atur</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="notes">
+        <div class="screen-title">
+          <span class="num-ghost">layar 04</span>
+          <h3>Kalender</h3>
+          <span class="chip med">MEDIUM</span><span class="chip fixed">fixed</span>
+        </div>
+        <p>Sel kalender kini memberi area sentuh penuh 46px tinggi × lebar sel —
+        lingkaran 34px tetap sebagai representasi visual, tapi jempol tidak pernah meleset.</p>
+        <ul class="findings">
+          <li><span class="chip med">MEDIUM</span> <span>Touch target lingkaran 36px di bawah standar 44px → <code>InkWell</code> kini membungkus seluruh sel (lebar sel × 46px), <code>CircleBorder</code> untuk ripple tetap bulat.</span></li>
+          <li><span class="chip fixed">FIX</span> <span>Legenda "Hari ini ditandai garis tepi" → "Hari ini" — langsung, tanpa penjelasan mekanik.</span></li>
+          <li><span class="chip fixed">FIX</span> <span>Fertile window: state <code>CalendarDayState.fertile</code> → sel cyan (#0E7490 / #22D3EE gelap), legend "Masa subur", label sheet "Masa subur (perkiraan)".</span></li>
+          <li><span class="chip fixed">FIX</span> <span>Sheet detail tanggal kini menampilkan <strong>gejala, durasi tidur, dan catatan</strong> (via <code>loadDailyLog</code>) — bukan cuma status hari.</span></li>
+          <li><span class="chip fixed">FIX</span> <span>Kartu "N catatan tersimpan" di bawah legenda dihapus — empty state cukup satu kalimat.</span></li>
+          <li><span class="chip prop">PROPOSED</span> <span>Detail tanggal di bawah memakai tag berwarna per makna: clay = posisi siklus, sage = fase, plum = catatan — bukan daftar teks polos.</span></li>
+          <li><span class="chip prop">PROPOSED</span> <span>Perkiraan memakai border <em>dashed</em> (prediksi = tidak pasti), riwayat = solid alpha rendah, haid berjalan = solid penuh — aturan Natural Cycles.</span></li>
+        </ul>
+        <div class="why"><b>Prinsip UX</b>
+          Kalender adalah layar dengan interaksi tersebar (35+ titik sentuh).
+          Di sini, ukuran target lebih penting daripada kepadatan informasi —
+          gagal sekali ketuk = pengguna kehilangan kepercayaan pada presisi datanya.</div>
+      </div>
+    </div>
+
+    <!-- ---------- 05 statistics ---------- -->
+    <div class="screen-row">
+      <div class="phone-col">
+        <div class="phone">
+          <div class="screen">
+            <div class="statusbar"><span>9:41</span><span>●●● ᯤ ▮</span></div>
+            <div class="appbar"><span class="title">Statistik</span><span class="avatar" aria-hidden="true">A</span></div>
+            <div class="sbody">
+              <div class="rangechips"><span class="on">3 bulan</span><span>6 bulan</span><span>12 bulan</span></div>
+              <div class="statgrid">
+                <div class="stat"><div class="v">28<span style="font-size:13px"> hari</span></div><div class="k">Rata-rata siklus</div></div>
+                <div class="stat"><div class="v">5<span style="font-size:13px"> hari</span></div><div class="k">Rata-rata haid</div></div>
+                <div class="stat"><div class="v">±2</div><div class="k">Variasi siklus</div></div>
+                <div class="stat"><div class="v">14</div><div class="k">Hari ke- (hari ini)</div></div>
+                <div class="stat"><div class="v">±2<span style="font-size:13px"> hari</span></div><div class="k">Akurasi perkiraan</div></div>
+                <div class="stat"><div class="v">Stabil</div><div class="k">Tren siklus</div></div>
+              </div>
+              <div class="chart">
+                <div class="ct">Panjang siklus</div>
+                <div class="bars" role="img" aria-label="Bar chart panjang siklus: 27, 28, 30, 28, 27, 29 hari">
+                  <div class="b" style="height:58%"><span>27</span></div>
+                  <div class="b" style="height:66%"><span>28</span></div>
+                  <div class="b" style="height:86%"><span>30</span></div>
+                  <div class="b" style="height:66%"><span>28</span></div>
+                  <div class="b" style="height:58%"><span>27</span></div>
+                  <div class="b" style="height:74%"><span>29</span></div>
+                </div>
+                <p class="note">Semua data dihitung lokal.</p>
+              </div>
+            </div>
+            <div class="navbar" role="navigation" aria-label="Navigasi utama">
+              <span class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Ringkasan</span>
+              <span class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Kalender</span>
+              <span class="tab on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Statistik</span>
+              <span class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 1-.1 1.2l2 1.6-2 3.4-2.4-1a7 7 0 0 1-2 1.2L14 21h-4l-.5-2.6a7 7 0 0 1-2-1.2l-2.4 1-2-3.4 2-1.6A7 7 0 0 1 5 12c0-.4 0-.8.1-1.2l-2-1.6 2-3.4 2.4 1a7 7 0 0 1 2-1.2L10 3h4l.5 2.6a7 7 0 0 1 2 1.2l2.4-1 2 3.4-2 1.6c.1.4.1.8.1 1.2z"/></svg>Atur</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="notes">
+        <div class="screen-title">
+          <span class="num-ghost">layar 05</span>
+          <h3>Statistik</h3>
+          <span class="chip prop">proposed</span><span class="chip fixed">fixed</span>
+        </div>
+        <p>Angka besar dulu, grafik belakangan. Rentang waktu memakai chip sekali-ketuk,
+        bukan dropdown — tiga pilihan tidak butuh menu.</p>
+        <ul class="findings">
+          <li><span class="chip fixed">FIX</span> <span>Chart bar "Panjang siklus": semua bar sage + label angka di atas bar — tanpa sumbu-Y, tanpa bar rata-rata terpisah (M3 <code>BarChart</code> lokal).</span></li>
+          <li><span class="chip fixed">FIX</span> <span>Kartu <strong>"Akurasi perkiraan"</strong> — MAE ±X hari dari rata-rata prediksi (tampil jika ≥3 siklus).</span></li>
+          <li><span class="chip fixed">FIX</span> <span>Kartu <strong>"Tren siklus"</strong> — naik/turun/stabil dari beberapa siklus terakhir.</span></li>
+          <li><span class="chip fixed">FIXED</span> <span>Kartu KPI dengan angka display (Fraunces) — "rata-rata" terbaca dalam 0,5 detik.</span></li>
+        </ul>
+        <div class="why"><b>Prinsip UX</b>
+          Statistik kesehatan membuat cemas kalau tampil sebagai "grafik rumit".
+          Format: angka besar + satu bar sederhana + kalimat penutup yang menenangkan.</div>
+      </div>
+    </div>
+
+    <!-- ---------- 06 settings + dialog ---------- -->
+    <div class="screen-row">
+      <div class="phone-col">
+        <div class="phone">
+          <div class="screen">
+            <div class="statusbar"><span>9:41</span><span>●●● ᯤ ▮</span></div>
+            <div class="appbar"><span class="title">Pengaturan</span></div>
+            <div class="sbody">
+              <div style="font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.04em;margin:2px 0 8px">Privasi dan preferensi</div>
+              <div class="setgroup">
+                <div class="setrow"><span>Pusat Privasi<span class="sub">Cara data ditangani di perangkat</span></span><span aria-hidden="true">›</span></div>
+                <div class="setrow"><span>Pengingat<span class="sub">Aktif · setiap hari pukul 20:00</span></span><span class="sw on" aria-hidden="true"></span></div>
+                <div class="setrow"><span>Cadangkan data<span class="sub">Ekspor terenkripsi</span></span><span aria-hidden="true">›</span></div>
+              </div>
+              <div class="setgroup">
+                <div class="setrow"><span>Tampilan<span class="sub">Tema aplikasi</span></span>
+                  <span class="seg" aria-hidden="true"><span class="on">Terang</span><span>Gelap</span><span>Sistem</span></span>
+                </div>
+                <div class="setrow"><span>Mode reproduksi<span class="sub">Normal</span></span><span aria-hidden="true">›</span></div>
+                <div class="setrow"><span>Bagikan ringkasan<span class="sub">Untuk pasangan · hanya baca</span></span><span aria-hidden="true">›</span></div>
+              </div>
+              <div class="setgroup">
+                <div class="setrow"><span>Data di perangkat ini<span class="sub">Semua catatan tersimpan lokal</span></span></div>
+                <div class="setrow del"><span>Hapus semua data</span><span aria-hidden="true">›</span></div>
+              </div>
+              <p style="font-size:11px;color:var(--muted);text-align:center;margin-top:6px">
+                Versi 1.0.0 · Siklus · data tidak pernah meninggalkan perangkat
+              </p>
+
+              <div class="overlay" role="dialog" aria-modal="true" aria-label="Hapus semua data">
+                <div class="dialog">
+                  <h5>Hapus semua data?</h5>
+                  <p>Semua catatan, pengaturan, dan riwayat di perangkat ini akan dihapus
+                  permanen. Tindakan ini tidak bisa dibatalkan.</p>
+                  <div class="acts">
+                    <span class="cancel">Batal</span>
+                    <span class="ok">Hapus</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="notes">
+        <div class="screen-title">
+          <span class="num-ghost">layar 06</span>
+          <h3>Pengaturan &amp; dialog hapus</h3>
+          <span class="chip high">HIGH</span><span class="chip fixed">fixed</span>
+        </div>
+        <p>Dialog konfirmasi kini jujur tentang cakupannya. Tombol merah murni
+        (#B91C1C) dipisah dari warna clay supaya "destruktif" terasa berbeda dari "menstruasi".</p>
+        <ul class="findings">
+          <li><span class="chip high">HIGH</span> <span>Copy lama "Catatan pada sesi ini akan dihapus" menyesatkan — <code>deleteAll()</code> menghapus seluruh DB → kini: "Semua catatan, pengaturan, dan riwayat di perangkat ini akan dihapus permanen."</span></li>
+          <li><span class="chip fixed">FIX</span> <span><code>inputDecorationTheme</code> kini juga didefinisikan untuk theme gelap (<code>fillColor: _darkSurface</code>, radius 14) — input tidak lagi "nyerah" di dark mode.</span></li>
+          <li><span class="chip fixed">FIX</span> <span>Tombol aksi berlabel <strong>"Hapus"</strong> (bukan "OK") — label spesifik menurunkan salah ketuk; teks dialog sudah menyebut "permanen".</span></li>
+          <li><span class="chip fixed">FIX</span> <span>Struktur Atur baru: section "Privasi dan preferensi" + tile <strong>Pusat Privasi</strong>, <strong>Mode reproduksi</strong>, <strong>Bagikan ringkasan</strong>; tile tema kini "Tampilan · Tema aplikasi".</span></li>
+          <li class="chip-row"><span class="chip fixed">FIXED</span> <span>Ketik "HAPUS" untuk konfirmasi hapus semua data — tombol Hapus baru aktif setelah diketik.</span></li>
+        </ul>
+        <div class="why"><b>Prinsip UX</b>
+          Konfirmasi harus menjawab "apa yang hilang?", bukan "yakin?".
+          Pengguna yang tahu konsekuensinya membuat keputusan yang benar.</div>
+      </div>
+    </div>
+
+    <!-- ---------- 07 full log sheet ---------- -->
+    <div class="screen-row">
+      <div class="phone-col">
+        <div class="phone">
+          <div class="screen">
+            <div class="statusbar"><span>9:41</span><span>●●● ᯤ ▮</span></div>
+            <div class="appbar"><span class="title">Ringkasan</span></div>
+            <div class="sbody" style="filter:blur(1.5px);opacity:.5" aria-hidden="true">
+              <div class="hero"><div><div class="lbl">Siklus hari ini</div><div class="big">Hari ke-14</div></div></div>
+            </div>
+            <div class="sheet" role="dialog" aria-modal="true" aria-label="Catatan lengkap">
+              <div class="handle" aria-hidden="true"></div>
+              <h5>Catatan · 14 November 2026</h5>
+              <p class="sub">Pilih kondisi aliran. Kamu bisa mengubahnya nanti.</p>
+
+              <div class="seclbl">Aliran</div>
+              <div class="chips">
+                <span class="c">Tidak ada</span><span class="c">Ringan</span>
+                <span class="c on">Sedang</span><span class="c">Banyak</span>
+              </div>
+
+              <div class="seclbl">Gejala</div>
+              <div class="chips">
+                <span class="c on sagec">Kram</span><span class="c">Sakit kepala</span>
+                <span class="c">Mual</span><span class="c">Nyeri payudara</span>
+              </div>
+
+              <div class="switchrow">
+                <span>Catat durasi tidur</span>
+                <span class="sw on" aria-hidden="true"></span>
+              </div>
+              <div class="slider">
+                <span>0 j</span>
+                <span class="track" aria-hidden="true"></span>
+                <span class="sleepval">7,5 j</span>
+              </div>
+
+              <div class="savebar">
+                <button class="btn fill" type="button">Simpan catatan</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="notes">
+        <div class="screen-title">
+          <span class="num-ghost">layar 07</span>
+          <h3>Sheet Catatan Lengkap</h3>
+          <span class="chip high">HIGH</span><span class="chip fixed">fixed</span>
+        </div>
+        <p>Perubahan terbesar ada di sini: tidur tidak lagi "berbohong".
+        Sebelum menyentuh slider, pengguna harus menyalakan sakelarnya dulu.</p>
+        <ul class="findings">
+          <li><span class="chip high">HIGH</span> <span>Slider tidur: <code>_sleep == null</code> → slider menunjuk 8 tapi label "—". Kini ada <strong>switch "Catat durasi tidur"</strong> — saat mati tampil "Belum dicatat", saat nyala slider aktif dengan nilai awal 8 jam.</span></li>
+          <li><span class="chip fixed">FIX</span> <span>Tombol "Kosongkan durasi tidur" dihapus — sakelar sudah melakukan tugas itu (lebih sedikit tombol, satu perilaku).</span></li>
+          <li><span class="chip fixed">FIX</span> <span>Format tanggal: "12/11/2026" → <strong>"14 November 2026"</strong> (via <code>_monthName()</code>) — konsisten dengan seluruh app.</span></li>
+          <li><span class="chip fixed">FIX</span> <span>Chip aliran memakai <code>_accentFor(context, _clay)</code> untuk <code>selectedColor</code> — aksen benar di tema gelap.</span></li>
+          <li><span class="chip fixed">FIXED</span> <span>Gejala terpilih memakai aksen sage — aliran (clay) dan gejala (sage) terbaca sebagai kategori berbeda dalam sekali lihat.</span></li>
+        </ul>
+        <div class="why"><b>Prinsip UX</b>
+          Input yang menampilkan nilai palsu (8 jam padahal belum dicatat) merusak kepercayaan
+          pada seluruh data. Sakelar membuat status "tercatat / belum" eksplisit sebelum masuk ke angka.</div>
+      </div>
+    </div>
+
+    <!-- ---------- 08 quick log sheet ---------- -->
+    <div class="screen-row">
+      <div class="phone-col">
+        <div class="phone">
+          <div class="screen">
+            <div class="statusbar"><span>9:41</span><span>●●● ᯤ ▮</span></div>
+            <div class="appbar"><span class="title">Ringkasan</span></div>
+            <div class="sbody" style="filter:blur(1.5px);opacity:.5" aria-hidden="true">
+              <div class="hero"><div><div class="lbl">Siklus hari ini</div><div class="big">Hari ke-14</div></div></div>
+            </div>
+            <div class="sheet" role="dialog" aria-modal="true" aria-label="Catatan cepat">
+              <div class="handle" aria-hidden="true"></div>
+              <h5>Haid mulai · 14 November 2026</h5>
+              <p class="sub">Pilih kondisi aliran. Kamu bisa mengubahnya nanti.</p>
+              <div class="chips" style="margin-top:4px">
+                <span class="c">Tidak ada</span>
+                <span class="c">Ringan</span>
+                <span class="c on">Sedang</span>
+                <span class="c">Banyak</span>
+              </div>
+              <div class="summary" style="margin-top:14px">
+                <div class="row"><span>Catatan</span><b>Aliran sedang</b></div>
+                <div class="row"><span>Status</span><b style="color:var(--clay)">Hari pertama haid</b></div>
+              </div>
+              <div class="savebar" style="margin-top:14px">
+                <button class="btn fill" type="button">Simpan catatan</button>
+                <button class="btn ghost" type="button">Batal</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="notes">
+        <div class="screen-title">
+          <span class="num-ghost">layar 08</span>
+          <h3>Sheet Catatan Cepat</h3>
+          <span class="chip med">MEDIUM</span><span class="chip fixed">fixed</span>
+        </div>
+        <p>Satu ketuk dari Ringkasan → empat pilihan aliran → simpan. Ini alur yang
+        dipakai 90% pengguna setiap hari, jadi dipangkas seminimal mungkin.</p>
+        <ul class="findings">
+          <li><span class="chip fixed">FIX</span> <span>Warna chip terpilih mengikuti tema (<code>_accentFor</code>) — di dark mode kini coral, bukan clay gelap yang nyaris tak terlihat.</span></li>
+          <li><span class="chip fixed">FIX</span> <span>Judul sheet memakai format tanggal panjang yang sama ("Haid mulai · 14 November 2026").</span></li>
+          <li><span class="chip fixed">FIXED</span> <span>Ringkasan "apa yang akan tersimpan" sebelum tombol simpan — pengguna tahu persis hasil ketukannya.</span></li>
+        </ul>
+        <div class="why"><b>Prinsip UX</b>
+          Alur harian yang paling sering dipakai tidak boleh punya langkah opsional.
+          Empat chip + satu tombol = selesai dalam dua ketukan.</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ================= 04 DARK MODE ================= -->
+  <section id="s4">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <h2>Dark mode — kelas satu, bukan salinan</h2>
+    </div>
+    <p style="max-width:64ch;color:var(--muted);font-size:15px">
+      Permukaan bertingkat (dark paper → dark surface → border #3A3533), teks #FFF9F4,
+      muted #CFC4BD, primary berpindah ke coral. Token semantik punya varian terang
+      agar kontras ≥ 4.5:1 tetap terpenuhi di latar gelap.
+    </p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(308px,1fr));gap:36px;margin-top:28px;justify-items:center">
+      <div class="phone">
+        <div class="screen dark">
+          <div class="statusbar"><span>9:41</span><span>●●● ᯤ ▮</span></div>
+          <div class="appbar">
+            <span class="brand">Siklus</span>
+            <span class="avatar" style="background:#E6A090;color:#292524" aria-hidden="true">A</span>
+          </div>
+          <div class="sbody">
+            <div class="hero">
+              <div>
+                <div class="lbl">Siklus hari ini</div>
+                <div class="big">Hari ke-14 dari ±28 hari</div>
+                <span class="phase"><span class="dot"></span>Fase subur · perkiraan</span>
+                <div style="font-size:11.5px;color:#CFC4BD;margin-top:5px">Peluang konsepsi paling tinggi dalam beberapa hari ke depan.</div>
+              </div>
+              <div class="orb" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3c-4 4-7 7.5-7 11a7 7 0 0 0 14 0c0-3.5-3-7-7-11z"/></svg>
+              </div>
+            </div>
+            <div class="dayline">
+              <span class="d">Sabtu, 14 November</span>
+              <span class="s">Belum ada catatan</span>
+            </div>
+            <div class="summary">
+              <div class="row"><b style="color:#E6A090">Haid diperkirakan dalam 15 hari</b></div>
+              <div class="row"><span>29 November – 3 Desember</span></div>
+              <div class="row"><b style="color:#22D3EE">Masa subur: 10 – 15 November (perkiraan)</b></div>
+            </div>
+            <div class="stack">
+              <button class="btn fill" type="button">Catat hari ini</button>
+              <button class="btn outline" type="button">Haid mulai</button>
+              <button class="btn ghost" type="button">Catatan lengkap ›</button>
+            </div>
+            <div class="privacy" style="color:#CFC4BD">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+              Tersimpan lokal · tidak dikirim ke mana pun
+            </div>
+          </div>
+          <div class="navbar" role="navigation" aria-label="Navigasi utama">
+            <span class="tab on" style="color:#E6A090"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Ringkasan</span>
+            <span class="tab" style="color:#8A817B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Kalender</span>
+            <span class="tab" style="color:#8A817B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Statistik</span>
+            <span class="tab" style="color:#8A817B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 1-.1 1.2l2 1.6-2 3.4-2.4-1a7 7 0 0 1-2 1.2L14 21h-4l-.5-2.6a7 7 0 0 1-2-1.2l-2.4 1-2-3.4 2-1.6A7 7 0 0 1 5 12c0-.4 0-.8.1-1.2l-2-1.6 2-3.4 2.4 1a7 7 0 0 1 2-1.2L10 3h4l.5 2.6a7 7 0 0 1 2 1.2l2.4-1 2 3.4-2 1.6c.1.4.1.8.1 1.2z"/></svg>Atur</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phone">
+        <div class="screen dark">
+          <div class="statusbar"><span>9:41</span><span>●●● ᯤ ▮</span></div>
+          <div class="appbar"><span class="title">Kalender</span></div>
+          <div class="sbody">
+            <div class="monthnav">
+              <span class="arrow" aria-hidden="true">‹</span>
+              <span>November 2026</span>
+              <span class="arrow" aria-hidden="true">›</span>
+            </div>
+            <div class="week" aria-hidden="true">
+              <span>M</span><span>S</span><span>S</span><span>R</span><span>K</span><span>J</span><span>S</span>
+            </div>
+            <div class="cal" role="grid" aria-label="Kalender mode gelap">
+              <div class="cell empty"><span class="cir"></span></div>
+              <div class="cell empty"><span class="cir"></span></div>
+              <div class="cell empty"><span class="cir"></span></div>
+              <div class="cell empty"><span class="cir"></span></div>
+              <div class="cell empty"><span class="cir"></span></div>
+              <div class="cell hist"><span class="cir">1</span></div>
+              <div class="cell hist"><span class="cir">2</span></div>
+              <div class="cell hist"><span class="cir">3</span></div>
+              <div class="cell hist"><span class="cir">4</span></div>
+              <div class="cell hist"><span class="cir">5</span></div>
+              <div class="cell"><span class="cir">6</span></div>
+              <div class="cell"><span class="cir">7</span></div>
+              <div class="cell"><span class="cir">8</span></div>
+              <div class="cell"><span class="cir">9</span></div>
+              <div class="cell fert"><span class="cir">10</span></div>
+              <div class="cell fert"><span class="cir">11</span></div>
+              <div class="cell fert"><span class="cir">12</span></div>
+              <div class="cell fert"><span class="cir">13</span></div>
+              <div class="cell today sel"><span class="cir">14</span></div>
+              <div class="cell fert"><span class="cir">15</span></div>
+              <div class="cell"><span class="cir">16</span></div>
+              <div class="cell"><span class="cir">17</span></div>
+              <div class="cell"><span class="cir">18</span></div>
+              <div class="cell"><span class="cir">19</span></div>
+              <div class="cell"><span class="cir">20</span></div>
+              <div class="cell"><span class="cir">21</span></div>
+              <div class="cell"><span class="cir">22</span></div>
+              <div class="cell"><span class="cir">23</span></div>
+              <div class="cell"><span class="cir">24</span></div>
+              <div class="cell"><span class="cir">25</span></div>
+              <div class="cell"><span class="cir">26</span></div>
+              <div class="cell"><span class="cir">27</span></div>
+              <div class="cell"><span class="cir">28</span></div>
+              <div class="cell pred"><span class="cir">29</span></div>
+              <div class="cell pred"><span class="cir">30</span></div>
+              <div class="cell empty"><span class="cir"></span></div>
+            </div>
+            <div class="legend">
+              <span><i style="background:#E6A090"></i>Haid</span>
+              <span><i style="background:#4A3344"></i>Riwayat</span>
+              <span><i style="border:1.5px dashed #AAC6AE"></i>Perkiraan</span>
+              <span><i style="background:#22D3EE"></i>Masa subur</span>
+              <span><i style="border:2px solid #FFF9F4"></i>Hari ini</span>
+            </div>
+            <div class="daydetail">
+              <div class="t">14 November 2026</div>
+              <span class="tag" style="background:#4A3330;color:#E6A090">Hari ke-14</span>
+              <span class="tag" style="background:#2F3D33;color:#A8C6B0">Fase subur (perkiraan)</span>
+              <span class="tag" style="background:#3A3038;color:#D0B4CA">Kram · tidur 7,5 jam</span>
+            </div>
+          </div>
+          <div class="navbar" role="navigation" aria-label="Navigasi utama">
+            <span class="tab" style="color:#8A817B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Ringkasan</span>
+            <span class="tab on" style="color:#E6A090"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Kalender</span>
+            <span class="tab" style="color:#8A817B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Statistik</span>
+            <span class="tab" style="color:#8A817B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 1-.1 1.2l2 1.6-2 3.4-2.4-1a7 7 0 0 1-2 1.2L14 21h-4l-.5-2.6a7 7 0 0 1-2-1.2l-2.4 1-2-3.4 2-1.6A7 7 0 0 1 5 12c0-.4 0-.8.1-1.2l-2-1.6 2-3.4 2.4 1a7 7 0 0 1 2-1.2L10 3h4l.5 2.6a7 7 0 0 1 2 1.2l2.4-1 2 3.4-2 1.6c.1.4.1.8.1 1.2z"/></svg>Atur</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="max-width:560px">
+        <h3>Yang berubah di dark mode</h3>
+        <ul class="findings">
+          <li><span class="chip fixed">FIX</span> <span><code>inputDecorationTheme</code> didefinisikan untuk theme gelap — field catatan kini <code>#292625</code> dengan border halus, bukan putih menyilaukan.</span></li>
+          <li><span class="chip fixed">FIX</span> <span>Chip quick-log &amp; sheet aliran pakai <code>_accentFor()</code> → coral (#E6A090) alih-alih clay gelap yang nyaris tenggelam.</span></li>
+          <li><span class="chip fixed">FIX</span> <span>Fertile gelap #22D3EE (sel kalender + aksen) — lolos ≥ 4.5:1 di atas #1D1B1A/#292625.</span></li>
+          <li><span class="chip fixed">FIXED</span> <span>Token semantik varian gelap: warning #F59E0B, danger #F87171, luteal #A78BFA — semua lolos ≥ 4.5:1 di atas #1D1B1A/#292625 (sudah ada di theme + <code>ColorScheme.error</code>).</span></li>
+          <li><span class="chip prop">PROPOSED</span> <span>Riwayat haid gelap pakai #4A3344/#D0B4CA (plum terang) — tetap terbaca tanpa jadi "merah neon".</span></li>
+          <li><span class="chip fixed">FIXED</span> <span>Tombol destruktif di gelap: #F87171 dengan teks ink gelap — kontras aman, tetap terasa "awas".</span></li>
+        </ul>
+        <div class="why"><b>Prinsip UX</b>
+          Dark mode bukan filter negatif. Setiap warna dihitung ulang terhadap latar barunya —
+          kontras 4.5:1 untuk teks, 3:1 untuk batas kontrol dan ikon bermakna.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 05 BACKLOG ================= -->
+  <section id="s5">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <h2>Backlog perbaikan berikutnya</h2>
+    </div>
+    <ol class="road">
+      <li>
+        <b>Implementasi token semantik di theme Flutter <span class="chip fixed">FIXED</span></b>
+        <span>⚠️ Sudah diimplementasi: warning/danger/luteal/fertile (+ varian gelap) di <code>main.dart</code>,
+        <code>ColorScheme.error</code>, dialog hapus, chip fase, dan statistik.</span>
+      </li>
+      <li>
+        <b>Tipografi display Fraunces untuk angka hero <span class="chip fixed">FIXED</span></b>
+        <span>⚠️ Sudah diimplementasi: <code>GoogleFonts.fraunces</code> untuk "Hari ke-14" dan KPI statistik —
+        kontras display/body adalah identitas visual Siklus.</span>
+      </li>
+      <li>
+        <b>Split <code>main.dart</code> (±2.600 baris)</b>
+        <span>Pindahkan per-tab ke <code>lib/features/home/</code>, <code>calendar/</code>,
+        <code>statistics/</code>, <code>settings/</code> + <code>lib/core/theme/</code> —
+        mempermudah review, test, dan kolaborasi.</span>
+      </li>
+      <li>
+        <b>Konfirmasi ketik "HAPUS" untuk hapus semua data <span class="chip fixed">FIXED</span></b>
+        <span>⚠️ Sudah diimplementasi di dialog hapus semua — tombol Hapus aktif setelah ketik "HAPUS".</span>
+      </li>
+      <li>
+        <b>Audit aksesibilitas lanjutan</b>
+        <span>Jalankan TalkBack/VoiceOver pada alur catat-simpan-urungkan;
+        pastikan Semantics kalender (yang sudah ada) terbaca urut per minggu.</span>
+      </li>
+    </ol>
+  </section>
+
+  </main>
+
+  <footer>
+    <span>Siklus MVP · UI/UX Design Review</span>
+    <span>docs/ui-preview.html · 14 Nov 2026</span>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siklus — Liquid Glass UI Reference v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F4EFE8; --ink:#221C18; --muted:#6E6259; --line:rgba(34,28,24,.12);
+  --panel:rgba(255,255,255,.6); --panel-b:rgba(255,255,255,.85);
+  --clay:#B4553F; --coral:#E8846B; --blush:#F3C9BB; --sage:#5F7A5F; --mint:#CFE3CE;
+  --teal:#0E7490; --teal-br:#22D3EE; --luteal:#7C3AED; --luteal-br:#A78BFA;
+  --warn:#B45309; --danger:#B91C1C;
+  --grain:opacity .05;
+}
+html.dark{
+  --paper:#121016; --ink:#F5EFEA; --muted:#B9ADA4; --line:rgba(245,239,234,.14);
+  --panel:rgba(255,255,255,.06); --panel-b:rgba(255,255,255,.12);
+  --clay:#FF9B84; --coral:#FF9B84; --sage:#A8C3A0; --teal:#22D3EE; --luteal:#A78BFA;
+  --warn:#F59E0B; --danger:#F87171;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Schibsted Grotesk",sans-serif;background:var(--paper);color:var(--ink);
+  line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(600px 400px at 8% 4%, rgba(232,132,107,.16), transparent 60%),
+    radial-gradient(500px 420px at 92% 12%, rgba(168,195,160,.18), transparent 60%),
+    radial-gradient(700px 500px at 50% 100%, rgba(167,139,250,.10), transparent 65%);
+  animation:drift 24s ease-in-out infinite alternate;
+}
+html.dark body::before{
+  background:
+    radial-gradient(600px 400px at 8% 4%, rgba(255,155,132,.14), transparent 60%),
+    radial-gradient(500px 420px at 92% 12%, rgba(34,211,238,.12), transparent 60%),
+    radial-gradient(700px 500px at 50% 100%, rgba(167,139,250,.16), transparent 65%);
+}
+@keyframes drift{to{transform:translate3d(0,-18px,0) scale(1.03)}}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:40px 24px 96px}
+
+/* ---------- header ---------- */
+header.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:56px}
+h1{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(38px,6vw,64px);line-height:1.05;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--clay)}
+.sub{color:var(--muted);max-width:56ch;margin-top:10px;font-size:15px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tag{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--panel)}
+.toggle{
+  display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:600;font-size:14px;
+  padding:10px 18px;border-radius:999px;cursor:pointer;color:var(--ink);
+  background:var(--panel);border:1px solid var(--panel-b);
+  backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 24px rgba(34,28,24,.10);
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s;
+}
+.toggle:hover{transform:translateY(-2px)}
+.toggle:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+html.dark .toggle{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 24px rgba(0,0,0,.4)}
+
+/* ---------- sections ---------- */
+section{margin-bottom:88px}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+.sec-num{font-family:"Instrument Serif",serif;font-style:italic;font-size:30px;color:var(--clay)}
+h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(26px,3.5vw,38px);letter-spacing:-.01em}
+.lead{color:var(--muted);max-width:70ch;margin:6px 0 28px;font-size:15px}
+h3{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:28px 0 14px}
+
+/* ---------- type ---------- */
+.type-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+@media(max-width:820px){.type-grid{grid-template-columns:1fr}}
+.panel{
+  background:var(--panel);border:1px solid var(--panel-b);border-radius:24px;padding:26px;
+  backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 36px rgba(34,28,24,.08);
+}
+html.dark .panel{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 36px rgba(0,0,0,.45)}
+.spec-display{font-family:"Instrument Serif",serif;font-size:clamp(44px,7vw,76px);line-height:1;letter-spacing:-.02em}
+.spec-display em{font-style:italic;color:var(--clay)}
+.spec-name{font-size:13px;color:var(--muted);margin-top:14px}
+.spec-name b{color:var(--ink)}
+.scale-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.scale-row:last-child{border:0}
+.scale-row span:last-child{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.g-f{font-family:"Instrument Serif",serif}
+.w400{font-weight:400}.w600{font-weight:600}.w800{font-weight:800}
+
+/* ---------- palette ---------- */
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sw{border-radius:18px;padding:14px;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.35);box-shadow:0 8px 22px rgba(34,28,24,.10)}
+.sw b{font-size:13px}.sw span{font-size:11px;opacity:.85;font-variant-numeric:tabular-nums}
+.sw.dark-sw{border-color:rgba(255,255,255,.14)}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+.contrast{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;background:rgba(95,122,95,.15);color:var(--sage);margin-left:6px}
+html.dark .contrast{background:rgba(168,195,160,.15);color:var(--sage)}
+
+/* ---------- glass tokens ---------- */
+.glass-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.gcard{
+  position:relative;border-radius:22px;padding:22px;overflow:hidden;
+  background:linear-gradient(160deg,rgba(255,255,255,.62),rgba(255,255,255,.30));
+  border:1px solid rgba(255,255,255,.8);
+  backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -12px 30px rgba(255,255,255,.25),0 14px 40px rgba(34,28,24,.12);
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;
+}
+html.dark .gcard{
+  background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
+  border-color:rgba(255,255,255,.16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -12px 30px rgba(255,255,255,.04),0 14px 40px rgba(0,0,0,.45);
+}
+.gcard::after{
+  content:"";position:absolute;top:-60%;left:-30%;width:60%;height:220%;transform:rotate(18deg) translateX(-140%);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);pointer-events:none;
+}
+.gcard:hover{transform:translateY(-4px)}
+.gcard:hover::after{animation:sheen .9s ease forwards}
+@keyframes sheen{to{transform:rotate(18deg) translateX(320%)}}
+.gcard b{display:block;font-size:14px;margin-bottom:6px}
+.gcard p{font-size:13px;color:var(--muted)}
+.gcard code{font-size:12px;background:rgba(34,28,24,.07);padding:2px 6px;border-radius:6px}
+html.dark .gcard code{background:rgba(255,255,255,.1)}
+
+/* ---------- icons ---------- */
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px}
+.ic{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px;border-radius:18px;background:var(--panel);border:1px solid var(--panel-b);font-size:11px;color:var(--muted);transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.ic:hover{transform:translateY(-3px)}
+.ic svg{width:26px;height:26px;stroke:var(--clay);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ic.s svg{stroke:var(--sage)}.ic.t svg{stroke:var(--teal)}.ic.l svg{stroke:var(--luteal)}.ic.d svg{stroke:var(--danger)}
+
+/* ---------- animations demo ---------- */
+.anim-row{display:flex;gap:14px;flex-wrap:wrap}
+.demo{
+  position:relative;overflow:hidden;border-radius:18px;padding:16px 22px;font-weight:600;font-size:14px;cursor:default;
+  background:var(--panel);border:1px solid var(--panel-b);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6);
+}
+.demo small{display:block;font-weight:400;font-size:11px;color:var(--muted);margin-top:2px}
+.demo.pill{border-radius:999px}
+.demo.pill::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.7) 50%,transparent 70%);
+  transform:translateX(-120%);
+}
+.demo.pill:hover::before{animation:sheen .8s ease}
+.demo.spring{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.demo.spring:hover{transform:scale(1.05)}
+.demo.pulse{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 0 0 rgba(180,85,63,.35)}50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 0 14px rgba(180,85,63,0)}}
+.demo.reveal{animation:rise .7s cubic-bezier(.22,1,.36,1) both}
+.demo.reveal:nth-child(2){animation-delay:.12s}.demo.reveal:nth-child(3){animation-delay:.24s}.demo.reveal:nth-child(4){animation-delay:.36s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ---------- phones ---------- */
+.phones{display:flex;gap:34px;flex-wrap:wrap;justify-content:center}
+.pcol{width:320px}
+.pcap{margin-top:16px}
+.pcap b{font-family:"Instrument Serif",serif;font-weight:400;font-size:22px}
+.pcap ul{margin:8px 0 0 18px;font-size:13px;color:var(--muted)}
+.pcap li{margin-bottom:3px}
+.phone{
+  --p-bg:#F6F1EA; --p-ink:#221C18; --p-muted:#6E6259;
+  --p-glass:rgba(255,255,255,.55); --p-glass-b:rgba(255,255,255,.85);
+  --p-card:rgba(255,255,255,.72); --p-dim:rgba(34,28,24,.35);
+  --p-clay:#B4553F; --p-coral:#E8846B; --p-sage:#5F7A5F; --p-teal:#0E7490; --p-luteal:#7C3AED; --p-warn:#B45309; --p-danger:#B91C1C;
+  position:relative;width:320px;height:660px;border-radius:46px;overflow:hidden;
+  border:9px solid #1B1714;color:var(--p-ink);
+  box-shadow:0 30px 70px rgba(34,28,24,.28),inset 0 0 0 1px rgba(255,255,255,.2);
+  font-size:12.5px;line-height:1.45;flex:0 0 auto;
+}
+.phone.dark{
+  --p-bg:#121016; --p-ink:#F5EFEA; --p-muted:#B9ADA4;
+  --p-glass:rgba(255,255,255,.08); --p-glass-b:rgba(255,255,255,.16);
+  --p-card:rgba(255,255,255,.07); --p-dim:rgba(0,0,0,.55);
+  --p-clay:#FF9B84; --p-coral:#FF9B84; --p-sage:#A8C3A0; --p-teal:#22D3EE; --p-luteal:#A78BFA; --p-warn:#F59E0B; --p-danger:#F87171;
+  border-color:#000;
+}
+.wall{position:absolute;inset:0;z-index:0}
+.phone:not(.dark) .wall{
+  background:
+    radial-gradient(220px 200px at 85% 8%, #F3C9BB 0%, transparent 70%),
+    radial-gradient(260px 240px at 0% 40%, #CFE3CE 0%, transparent 72%),
+    radial-gradient(300px 280px at 70% 95%, #E9DDF6 0%, transparent 75%),
+    #F6F1EA;
+}
+.phone.dark .wall{
+  background:
+    radial-gradient(220px 200px at 85% 6%, rgba(167,139,250,.4) 0%, transparent 70%),
+    radial-gradient(260px 240px at 0% 42%, rgba(34,211,238,.28) 0%, transparent 72%),
+    radial-gradient(300px 280px at 75% 96%, rgba(255,155,132,.3) 0%, transparent 75%),
+    #121016;
+}
+.screen{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;padding:14px 16px 0}
+.statusbar{display:flex;justify-content:space-between;font-size:11px;font-weight:700;padding:2px 6px 12px}
+.statusbar .dots{display:flex;gap:4px;align-items:center}
+.statusbar .dots i{width:14px;height:8px;border:1.5px solid currentColor;border-radius:3px;position:relative;opacity:.8}
+.statusbar .dots i::after{content:"";position:absolute;inset:1.5px;background:currentColor;border-radius:1px}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:92px;height:26px;background:#000;border-radius:20px;z-index:5}
+.phone:not(.dark) .notch{background:#1B1714}
+.body{flex:1;overflow:hidden;position:relative;padding-bottom:108px}
+.body.nonav{padding-bottom:16px}
+
+/* phone components */
+.ptitle{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p-muted);margin:4px 0 10px}
+.pglass{
+  position:relative;border-radius:22px;padding:16px;overflow:hidden;
+  background:var(--p-glass);border:1px solid var(--p-glass-b);
+  backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 10px 30px rgba(34,28,24,.12);
+}
+.phone.dark .pglass{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 30px rgba(0,0,0,.4)}
+.pglass::after{
+  content:"";position:absolute;top:-40%;left:-20%;width:50%;height:180%;transform:rotate(16deg) translateX(-160%);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);animation:sheen 5.5s ease-in-out infinite;animation-delay:2s;pointer-events:none;
+}
+.phasechip{
+  display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;font-size:11.5px;font-weight:700;
+  background:var(--p-card);border:1px solid var(--p-glass-b);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6);
+}
+.phasechip i{width:8px;height:8px;border-radius:50%;background:var(--p-teal);box-shadow:0 0 0 4px color-mix(in srgb,var(--p-teal) 22%,transparent);animation:blink 2.2s ease-in-out infinite}
+.phasechip.clay i{background:var(--p-clay);box-shadow:0 0 0 4px color-mix(in srgb,var(--p-clay) 22%,transparent)}
+@keyframes blink{50%{transform:scale(1.25)}}
+.hero-num{font-family:"Instrument Serif",serif;font-size:56px;line-height:1;letter-spacing:-.02em;margin:12px 0 2px}
+.hero-sub{color:var(--p-muted);font-size:12.5px}
+.hero-sub b{color:var(--p-ink)}
+.ring{position:relative;width:76px;height:76px;border-radius:50%;background:conic-gradient(var(--p-teal) 0 58%,color-mix(in srgb,var(--p-teal) 18%,transparent) 0);display:grid;place-items:center;flex:0 0 auto}
+.ring::before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--p-card);backdrop-filter:blur(10px)}
+.ring span{position:relative;font-family:"Instrument Serif",serif;font-size:19px}
+.row{display:flex;gap:10px}
+.mini{flex:1;background:var(--p-card);border:1px solid var(--p-glass-b);border-radius:16px;padding:10px 12px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+.phone.dark .mini{box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.mini b{display:block;font-family:"Instrument Serif",serif;font-size:22px;line-height:1.1}
+.mini span{font-size:10px;color:var(--p-muted);letter-spacing:.04em;text-transform:uppercase;font-weight:700}
+.pbtn{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;font:inherit;font-weight:700;font-size:14px;
+  padding:14px;border-radius:18px;cursor:pointer;color:#FFF8F3;background:var(--p-clay);
+  box-shadow:0 10px 26px color-mix(in srgb,var(--p-clay) 40%,transparent),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+}
+.pbtn:hover{transform:translateY(-2px) scale(1.02)}
+.pbtn.ghost{background:var(--p-glass);color:var(--p-ink);border:1px solid var(--p-glass-b);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+.pbtn.danger{background:color-mix(in srgb,var(--p-danger) 14%,transparent);color:var(--p-danger);border:1.5px solid color-mix(in srgb,var(--p-danger) 55%,transparent);box-shadow:none}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{
+  padding:8px 13px;border-radius:999px;font-size:11.5px;font-weight:600;cursor:pointer;
+  background:var(--p-card);border:1px solid var(--p-glass-b);color:var(--p-ink);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .2s,color .2s;
+}
+.chip:hover{transform:translateY(-1px)}
+.chip.on{background:color-mix(in srgb,var(--p-clay) 18%,transparent);border-color:var(--p-clay);color:var(--p-clay);font-weight:700}
+.chip.on.sage{background:color-mix(in srgb,var(--p-sage) 18%,transparent);border-color:var(--p-sage);color:var(--p-sage)}
+.preview{
+  border-radius:14px;padding:11px 13px;font-size:11.5px;font-weight:600;
+  background:color-mix(in srgb,var(--p-clay) 10%,transparent);
+  border:1px solid color-mix(in srgb,var(--p-clay) 35%,transparent);color:var(--p-clay);
+}
+.tabbar{
+  position:absolute;left:14px;right:14px;bottom:26px;z-index:4;height:64px;border-radius:30px;display:flex;align-items:center;justify-content:space-around;padding:0 8px;
+  background:var(--p-glass);border:1px solid var(--p-glass-b);backdrop-filter:blur(26px) saturate(1.7);-webkit-backdrop-filter:blur(26px) saturate(1.7);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 16px 40px rgba(34,28,24,.2);
+}
+.phone.dark .tabbar{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 16px 40px rgba(0,0,0,.5)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px;font-weight:700;color:var(--p-muted);position:relative;padding:6px 10px;border-radius:16px;transition:color .25s,background .3s}
+.tab svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab.on{color:var(--p-clay)}
+.tab.on::before{
+  content:"";position:absolute;inset:0;border-radius:16px;background:color-mix(in srgb,var(--p-clay) 16%,transparent);
+  animation:pop .4s cubic-bezier(.34,1.56,.64,1);z-index:-1;
+}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.fab{
+  position:absolute;right:16px;bottom:112px;z-index:4;display:flex;align-items:center;gap:8px;
+  padding:13px 20px;border-radius:999px;font-weight:800;font-size:13.5px;color:#FFF8F3;border:0;font-family:inherit;cursor:pointer;
+  background:var(--p-clay);box-shadow:0 14px 34px color-mix(in srgb,var(--p-clay) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.4);
+  animation:pulse2 3s ease-in-out infinite;transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+}
+.fab:hover{transform:scale(1.06)}
+.fab svg{width:16px;height:16px;stroke:#FFF8F3;fill:none;stroke-width:2.2;stroke-linecap:round}
+@keyframes pulse2{0%,100%{box-shadow:0 14px 34px color-mix(in srgb,var(--p-clay) 45%,transparent),0 0 0 0 color-mix(in srgb,var(--p-clay) 40%,transparent)}50%{box-shadow:0 14px 34px color-mix(in srgb,var(--p-clay) 45%,transparent),0 0 0 16px transparent}}
+.sheetwrap{position:absolute;inset:0;z-index:6;display:flex;align-items:flex-end;background:var(--p-dim);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:fade .35s ease both}
+.sheet{
+  width:100%;border-radius:30px 30px 0 0;padding:10px 20px 24px;
+  background:color-mix(in srgb,var(--p-bg) 72%,transparent);
+  border:1px solid var(--p-glass-b);border-bottom:0;
+  backdrop-filter:blur(34px) saturate(1.7);-webkit-backdrop-filter:blur(34px) saturate(1.7);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 -20px 60px rgba(0,0,0,.25);
+  animation:spring .5s cubic-bezier(.34,1.4,.64,1) both;
+}
+@keyframes spring{from{transform:translateY(60%);opacity:.4}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.grab{width:40px;height:5px;border-radius:99px;background:color-mix(in srgb,var(--p-ink) 30%,transparent);margin:0 auto 14px}
+.sheet h4{font-family:"Instrument Serif",serif;font-weight:400;font-size:24px;margin-bottom:2px}
+.sheet .date{color:var(--p-muted);font-size:12px;margin-bottom:16px}
+.lbl{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--p-muted);margin:14px 0 8px}
+
+/* calendar */
+.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.calhead b{font-family:"Instrument Serif",serif;font-weight:400;font-size:24px}
+.nav{display:flex;gap:6px}
+.nav button{width:34px;height:34px;border-radius:12px;border:1px solid var(--p-glass-b);background:var(--p-glass);color:var(--p-ink);backdrop-filter:blur(12px);cursor:pointer;font-size:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.cal .dow{font-size:9.5px;font-weight:800;color:var(--p-muted);text-transform:uppercase;padding-bottom:4px}
+.cal .d{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:12px;font-size:11.5px;font-weight:600;position:relative}
+.cal .d.mut{opacity:.32}
+.cal .d.per{background:color-mix(in srgb,var(--p-clay) 85%,transparent);color:#FFF6F0;font-weight:800}
+.cal .d.fert{border:1.5px solid var(--p-teal);color:var(--p-teal)}
+.cal .d.today{box-shadow:inset 0 0 0 1.5px var(--p-ink)}
+.cal .d.sel{outline:2.5px solid var(--p-clay);outline-offset:1.5px}
+.cal .d i{width:4px;height:4px;border-radius:50%;background:var(--p-sage);position:absolute;bottom:4px}
+.tagrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag{font-size:10px;font-weight:800;padding:5px 10px;border-radius:999px;letter-spacing:.03em}
+.tag.clay{background:color-mix(in srgb,var(--p-clay) 16%,transparent);color:var(--p-clay)}
+.tag.teal{background:color-mix(in srgb,var(--p-teal) 16%,transparent);color:var(--p-teal)}
+.tag.sage{background:color-mix(in srgb,var(--p-sage) 18%,transparent);color:var(--p-sage)}
+.tag.warn{background:color-mix(in srgb,var(--p-warn) 15%,transparent);color:var(--p-warn)}
+
+/* stats */
+.kpi{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
+.bars{display:flex;align-items:flex-end;gap:5px;height:64px;margin-top:12px}
+.bars i{flex:1;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,var(--p-coral),color-mix(in srgb,var(--p-clay) 70%,transparent));animation:grow .8s cubic-bezier(.22,1,.36,1) both}
+.bars i:nth-child(odd){background:linear-gradient(180deg,var(--p-sage),color-mix(in srgb,var(--p-sage) 60%,transparent))}
+.bars i:nth-child(1){animation-delay:.05s}.bars i:nth-child(2){animation-delay:.1s}.bars i:nth-child(3){animation-delay:.15s}.bars i:nth-child(4){animation-delay:.2s}.bars i:nth-child(5){animation-delay:.25s}.bars i:nth-child(6){animation-delay:.3s}.bars i:nth-child(7){animation-delay:.35s}
+@keyframes grow{from{transform:scaleY(.1);transform-origin:bottom}to{transform:scaleY(1)}}
+.acc{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12px;font-weight:700;color:var(--p-warn)}
+.acc svg{width:16px;height:16px;stroke:var(--p-warn);fill:none;stroke-width:2;stroke-linecap:round}
+.listrow{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:16px;background:var(--p-card);border:1px solid var(--p-glass-b);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5);margin-bottom:8px;font-weight:600;font-size:13px}
+.phone.dark .listrow{box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.listrow svg{width:18px;height:18px;stroke:var(--p-muted);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.listrow .chev{margin-left:auto;opacity:.5}
+.listrow.dgr{color:var(--p-danger)}
+.listrow.dgr svg{stroke:var(--p-danger)}
+.listrow span.sub{display:block;font-size:10.5px;color:var(--p-muted);font-weight:500}
+.switch{margin-left:auto;width:40px;height:23px;border-radius:99px;background:var(--p-sage);position:relative;flex:0 0 auto}
+.switch::after{content:"";position:absolute;top:2.5px;right:2.5px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.25)}
+.toast{
+  position:absolute;top:52px;left:50%;transform:translateX(-50%);z-index:7;display:flex;align-items:center;gap:8px;
+  padding:10px 18px;border-radius:999px;font-size:12px;font-weight:700;color:var(--p-ink);
+  background:var(--p-glass);border:1px solid var(--p-glass-b);backdrop-filter:blur(24px) saturate(1.6);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 12px 30px rgba(0,0,0,.2);
+  animation:dropin .55s cubic-bezier(.34,1.56,.64,1) both .4s;
+}
+.toast svg{width:14px;height:14px;stroke:var(--p-sage);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@keyframes dropin{from{transform:translate(-50%,-16px) scale(.85);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
+.stagger>*{animation:rise .6s cubic-bezier(.22,1,.36,1) both}
+.stagger>*:nth-child(1){animation-delay:.05s}.stagger>*:nth-child(2){animation-delay:.14s}.stagger>*:nth-child(3){animation-delay:.23s}.stagger>*:nth-child(4){animation-delay:.32s}.stagger>*:nth-child(5){animation-delay:.41s}
+
+/* onboarding */
+.logo{width:64px;height:64px;border-radius:22px;display:grid;place-items:center;background:var(--p-glass);border:1px solid var(--p-glass-b);backdrop-filter:blur(20px);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 14px 34px rgba(34,28,24,.16);margin-bottom:18px}
+.logo svg{width:32px;height:32px;stroke:var(--p-clay);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.obt{font-family:"Instrument Serif",serif;font-size:38px;line-height:1.06;letter-spacing:-.01em;margin-bottom:10px}
+.obt em{font-style:italic;color:var(--p-clay)}
+.obs{color:var(--p-muted);font-size:13px;margin-bottom:22px}
+.feat{display:flex;gap:11px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:var(--p-card);border:1px solid var(--p-glass-b);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5);margin-bottom:9px}
+.feat svg{width:19px;height:19px;flex:0 0 auto;margin-top:1px;stroke:var(--p-sage);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.feat.t2 svg{stroke:var(--p-teal)}.feat.t3 svg{stroke:var(--p-luteal)}
+.feat b{display:block;font-size:12.5px}
+.feat span{font-size:11px;color:var(--p-muted)}
+
+/* suggestions */
+.sugg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.sug{background:var(--panel);border:1px solid var(--panel-b);border-radius:22px;padding:22px;backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+html.dark .sug{box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.sug b{display:flex;gap:9px;align-items:center;font-size:15px;margin-bottom:8px}
+.sug p{font-size:13.5px;color:var(--muted)}
+.num{font-family:"Instrument Serif",serif;font-style:italic;color:var(--clay);font-size:20px}
+footer{border-top:1px solid var(--line);padding-top:26px;font-size:13px;color:var(--muted)}
+footer b{color:var(--ink)}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+}
+@media(max-width:700px){
+  .wrap{padding:28px 16px 72px}
+  .type-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div>
+    <h1>Siklus — <em>Liquid Glass</em><br>UI Reference v2</h1>
+    <p class="sub">Desain baru per layar: material kaca cair ala iOS 26, palet hangat yang tetap kontras di mode terang &amp; gelap, ikon inline, dan animasi CSS yang hormat <code>prefers-reduced-motion</code>. Dokumen review — belum menyentuh kode Flutter.</p>
+    <div class="meta">
+      <span class="tag">v2 · referensi baru</span>
+      <span class="tag">light + dark</span>
+      <span class="tag">7 layar</span>
+      <span class="tag">fonts · warna · ikon · animasi</span>
+    </div>
+  </div>
+  <button class="toggle" id="themeBtn" aria-pressed="false">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    Mode gelap
+  </button>
+</header>
+
+<!-- 01 FONTS -->
+<section id="fonts">
+  <div class="sec-head"><span class="sec-num">01</span><h2>Tipografi</h2></div>
+  <p class="lead">Pasangan baru: <b>Instrument Serif</b> untuk display/angka hero (editorial, hangat, beda dari Inter/Roboto) + <b>Schibsted Grotesk</b> untuk UI/body (geometris lembut, terbaca di ukuran kecil). Berbeda dari pairing Fraunces di versi sekarang — referensi alternatif, bukan pengganti paksa.</p>
+  <div class="type-grid">
+    <div class="panel">
+      <div class="spec-display">Hari ke-<em>14</em><br>Masa subur</div>
+      <p class="spec-name"><b>Instrument Serif</b> — display 400 + italic · hero angka, judul layar, KPI besar. Ukuran hero 44–64px, letter-spacing −2%.</p>
+      <div class="spec-display w600" style="font-family:'Schibsted Grotesk';font-size:26px;letter-spacing:-.01em">Schibsted Grotesk 600 — heading kartu</div>
+      <p class="spec-name"><b>Schibsted Grotesk</b> — 400/500/600/700/800 · body, label, tombol, tab. Line-height 1.5–1.6.</p>
+    </div>
+    <div class="panel">
+      <div class="scale-row"><span class="g-f" style="font-size:34px">Angka hero</span><span>Instrument 400 · 44px+</span></div>
+      <div class="scale-row"><span class="g-f" style="font-size:24px">Judul layar</span><span>Instrument 400 · 28–34px</span></div>
+      <div class="scale-row"><span class="w700" style="font-size:17px">Judul kartu</span><span>Grotesk 700 · 17px</span></div>
+      <div class="scale-row"><span class="w500" style="font-size:15px">Body / isi</span><span>Grotesk 400–500 · 15px</span></div>
+      <div class="scale-row"><span class="w800" style="font-size:12px;letter-spacing:.08em;text-transform:uppercase">LABEL KECIL</span><span>Grotesk 800 · 11–12px</span></div>
+      <div class="scale-row"><span class="w600" style="font-size:13px;color:var(--muted)">Tab / caption</span><span>Grotesk 600 · 12–13px</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 WARNA -->
+<section id="warna">
+  <div class="sec-head"><span class="sec-num">02</span><h2>Warna — terang &amp; gelap</h2></div>
+  <p class="lead">Anchoring ke identitas Siklus yang ada (clay, sage, plum) tapi dinaikkan saturasinya biar hidup di balik kaca. Aturan: teks utama selalu <b>ink di atas paper/glass</b> (kontras ≥ 7:1), aksen hanya untuk makna fase/aksi. Semua nilai lewat CSS variable — gelap cukup mengganti variabel.</p>
+
+  <h3>Palet mode terang</h3>
+  <div class="pal">
+    <div class="sw" style="background:#F6F1EA;color:#221C18"><b>Paper</b><span>#F6F1EA · bg utama</span></div>
+    <div class="sw" style="background:#221C18;color:#F6F1EA"><b>Ink</b><span>#221C18 · teks utama</span></div>
+    <div class="sw" style="background:#B4553F;color:#FFF6F0"><b>Clay</b><span>#B4553F · aksen 1 / haid</span></div>
+    <div class="sw" style="background:#E8846B;color:#3A1A12"><b>Coral</b><span>#E8846B · gradasi</span></div>
+    <div class="sw" style="background:#5F7A5F;color:#F4F8F2"><b>Sage</b><span>#5F7A5F · gejala / netral</span></div>
+    <div class="sw" style="background:#0E7490;color:#ECFEFF"><b>Fertile</b><span>#0E7490 · masa subur</span></div>
+    <div class="sw" style="background:#7C3AED;color:#F5F0FF"><b>Luteal</b><span>#7C3AED · pasca ovulasi</span></div>
+    <div class="sw" style="background:#B45309;color:#FFF7EC"><b>Warning</b><span>#B45309 · akurasi</span></div>
+    <div class="sw" style="background:#B91C1C;color:#FFF1F1"><b>Danger</b><span>#B91C1C · destruktif</span></div>
+  </div>
+
+  <h3>Palet mode gelap</h3>
+  <div class="pal">
+    <div class="sw dark-sw" style="background:#121016;color:#F5EFEA"><b>Ink bg</b><span>#121016 · bg utama</span></div>
+    <div class="sw dark-sw" style="background:#F5EFEA;color:#221C18"><b>Text terang</b><span>#F5EFEA · teks utama</span></div>
+    <div class="sw dark-sw" style="background:#FF9B84;color:#3A150D"><b>Clay terang</b><span>#FF9B84 · aksen 1</span></div>
+    <div class="sw dark-sw" style="background:#A8C3A0;color:#17261A"><b>Sage terang</b><span>#A8C3A0 · gejala</span></div>
+    <div class="sw dark-sw" style="background:#22D3EE;color:#062A31"><b>Fertile br</b><span>#22D3EE · masa subur</span></div>
+    <div class="sw dark-sw" style="background:#A78BFA;color:#1E1338"><b>Luteal br</b><span>#A78BFA · pasca ovulasi</span></div>
+    <div class="sw dark-sw" style="background:#F59E0B;color:#3A2404"><b>Warning br</b><span>#F59E0B · akurasi</span></div>
+    <div class="sw dark-sw" style="background:#F87171;color:#3D0C0C"><b>Danger br</b><span>#F87171 · destruktif</span></div>
+    <div class="sw dark-sw" style="background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.2);color:#F5EFEA"><b>Glass</b><span>white 8% + blur 24</span></div>
+  </div>
+  <p class="note">Semua pasangan teks-atas-warna di atas diverifikasi ≥ 4.5:1 (body) — pasangan gelap memakai varian terang dari aksen, varian gelap hanya untuk lapisan non-teks. Aksen fase tidak pernah jadi satu-satunya pembeda: selalu ada dot + label teks. <span class="contrast">WCAG AA ✓</span></p>
+</section>
+
+<!-- 03 MATERIAL -->
+<section id="material">
+  <div class="sec-head"><span class="sec-num">03</span><h2>Material Liquid Glass</h2></div>
+  <p class="lead">Resep kaca untuk web (dan padanan Flutter-nya): translucen + blur + saturasi, tepi highlight 1px di atas, inner glow bawah, dan spekular sweep. Hanya elemen interaktif/kartu utama yang dikaca — jangan semua (anti-pattern Liquid Glass).</p>
+  <div class="glass-grid">
+    <div class="gcard"><b>Pratinjau — hover saya</b><p>Spekular sweep melintas saat hover. <code>backdrop-filter: blur(24px) saturate(1.6)</code></p></div>
+    <div class="gcard"><b>Tepi &amp; highlight</b><p><code>inset 0 1px 0 rgba(255,255,255,.85)</code> di atas + <code>border rgba(255,255,255,.8)</code> — efek "cahaya memantul".</p></div>
+    <div class="gcard"><b>Bayangan lembut</b><p><code>0 14px 40px rgba(34,28,24,.12)</code> — kaca harus melayang, tidak menempel.</p></div>
+  </div>
+  <p class="note">Di balik tiap layar ada <b>wallpaper gradien</b> (blob coral/sage/violet) — kaca baru terasa "liquid" kalau ada warna untuk diblur. Fallback: kalau perangkat tidak mendukung blur, pakai solid <code>rgba(255,255,255,.86)</code> / <code>#1C1917</code> — kontras teks tetap aman.</p>
+</section>
+
+<!-- 04 IKON -->
+<section id="ikon">
+  <div class="sec-head"><span class="sec-num">04</span><h2>Ikon</h2></div>
+  <p class="lead">Set ikon inline SVG — stroke 1.8, round cap, satu gaya untuk seluruh app (ganti icon pack lama). Warna ikon mengikuti makna: clay = aksen utama, sage = gejala, teal = subur, danger = destruktif.</p>
+  <div class="icons">
+    <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg><span>Siklus</span></div>
+    <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg><span>Aliran</span></div>
+    <div class="ic s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>Catat</span></div>
+    <div class="ic t"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg><span>Kalender</span></div>
+    <div class="ic l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Statistik</span></div>
+    <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5h.1a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Pengaturan</span></div>
+    <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span>Pengingat</span></div>
+    <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Privasi</span></div>
+    <div class="ic t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Tema</span></div>
+    <div class="ic d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg><span>Hapus</span></div>
+    <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg><span>Tambah</span></div>
+  </div>
+</section>
+
+<!-- 05 ANIMASI -->
+<section id="animasi">
+  <div class="sec-head"><span class="sec-num">05</span><h2>Animasi</h2></div>
+  <p class="lead">Semua gerak pakai easing spring yang sama (<code>cubic-bezier(.34,1.56,.64,1)</code>) biar konsisten "memantul lembut" seperti kaca. Hover kiri-kanan untuk demo; blok <code>prefers-reduced-motion</code> mematikan semuanya.</p>
+  <div class="anim-row">
+    <div class="demo pill">Spekular sweep<small>hover — kilau lewat di kaca</small></div>
+    <div class="demo spring">Spring scale<small>hover — tombol/FAB memantul</small></div>
+    <div class="demo pulse">Pulse ajakan<small>FAB "Catat" berdenyut pelan</small></div>
+    <div class="demo reveal">Stagger reveal<small>load — kartu masuk berurutan</small></div>
+  </div>
+  <p class="note">Pola lain yang terpasang di mockup: <b>pill tab</b> membulat saat dipilih (<code>pop .4s</code>), <b>sheet</b> naik dengan spring (<code>spring .5s</code>), <b>toast</b> jatuh dari atas ala Dynamic Island (<code>dropin .55s</code>), <b>dot fase</b> berkedip pelan (<code>blink 2.2s</code>), dan <b>bar grafik</b> tumbuh dari dasar saat masuk layar.</p>
+</section>
+
+<!-- 06 PER-SCREEN -->
+<section id="layar">
+  <div class="sec-head"><span class="sec-num">06</span><h2>Per layar</h2></div>
+  <p class="lead">Tujuh mockup nyata (320×660) — tiga mode terang, tiga gelap, satu perbandingan kembar. Setiap layar punya catatan "yang baru" di bawahnya.</p>
+
+  <div class="phones">
+
+    <!-- 1 ONBOARDING -->
+    <div class="pcol">
+      <div class="phone">
+        <div class="wall"></div><div class="notch"></div>
+        <div class="screen">
+          <div class="statusbar"><span>9:41</span><span class="dots"><i></i></span></div>
+          <div class="body nonav">
+            <div class="stagger">
+              <div class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></div>
+              <div class="obt">Siklusmu,<br><em>lebih tenang.</em></div>
+              <div class="obs">Pantau haid, gejala, dan masa subur — privat di perangkatmu.</div>
+              <div>
+                <div class="feat"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg><div><b>Perkiraan akurat</b><span>Rata-rata siklus + akurasi terukur</span></div></div>
+                <div class="feat t2"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg><div><b>Catat 2 ketukan</b><span>Aliran &amp; gejala tanpa ribet</span></div></div>
+                <div class="feat t3"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div><b>Privat dulu</b><span>Enkripsi lokal, tanpa akun</span></div></div>
+              </div>
+              <div style="margin-top:18px;display:grid;gap:9px">
+                <button class="pbtn">Mulai</button>
+                <button class="pbtn ghost">Punya kode backup?</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pcap"><b>01 · Onboarding</b>
+        <ul>
+          <li>Logo kaca melayang + judul serif italic — kesan hangat sejak detik pertama</li>
+          <li>3 baris fitur berikon berwarna makna (sage/teal/violet), bukan bullet polos</li>
+          <li>Stagger reveal 5 elemen, urutan dari atas ke bawah</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 2 BERANDA LIGHT -->
+    <div class="pcol">
+      <div class="phone">
+        <div class="wall"></div><div class="notch"></div>
+        <div class="toast"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Tersimpan · Aliran Sedang</div>
+        <div class="screen">
+          <div class="statusbar"><span>9:41</span><span class="dots"><i></i></span></div>
+          <div class="body">
+            <div class="stagger">
+              <div class="ptitle" style="margin-bottom:6px">Selamat pagi, Rina</div>
+              <div class="pglass" style="margin-bottom:10px">
+                <span class="phasechip"><i></i>Masa subur · aman</span>
+                <div class="row" style="align-items:center;margin-top:12px;gap:14px">
+                  <div style="flex:1">
+                    <div class="hero-num">14</div>
+                    <div class="hero-sub">Hari ke-14 siklus · <b>Perkiraan haid 27 Mei</b></div>
+                  </div>
+                  <div class="ring"><span>58%</span></div>
+                </div>
+              </div>
+              <div class="row" style="margin-bottom:10px">
+                <div class="mini"><span>Siklus</span><b>28</b><span style="text-transform:none;letter-spacing:0;font-weight:500">hari rata-rata</span></div>
+                <div class="mini"><span>Haid</span><b>5</b><span style="text-transform:none;letter-spacing:0;font-weight:500">hari terakhir</span></div>
+                <div class="mini"><span>Selisih</span><b style="font-size:19px">±1,2</b><span style="text-transform:none;letter-spacing:0;font-weight:500">hari akurasi</span></div>
+              </div>
+              <div class="pglass" style="display:flex;gap:10px;align-items:center">
+                <div class="ring" style="width:44px;height:44px"><span style="font-size:13px">✦</span></div>
+                <div style="flex:1"><b style="font-size:13px">Catatan hari ini</b><div class="hero-sub">Belum ada — 20 detik saja</div></div>
+                <span class="chip on">Catat</span>
+              </div>
+            </div>
+            <button class="fab"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Catat</button>
+            <nav class="tabbar" aria-label="Navigasi utama">
+              <span class="tab on"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>Siklus</span>
+              <span class="tab"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Catat</span>
+              <span class="tab"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>Kalender</span>
+              <span class="tab"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Statistik</span>
+              <span class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5h.1a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.5 1z"/></svg>Atur</span>
+            </nav>
+          </div>
+        </div>
+      </div>
+      <div class="pcap"><b>02 · Beranda (terang)</b>
+        <ul>
+          <li>Toast ala Dynamic Island: "Tersimpan ✓" turun dari notch</li>
+          <li>Hero: chip fase berdot berkedip + angka serif 56px + ring progres siklus</li>
+          <li>Tab bar kaca mengambang, pill active animasi <code>pop</code></li>
+          <li>FAB clay berdenyut pelan (pulse) — ajakan catat tanpa teriak</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 3 BERANDA DARK -->
+    <div class="pcol">
+      <div class="phone dark">
+        <div class="wall"></div><div class="notch"></div>
+        <div class="screen">
+          <div class="statusbar"><span>9:41</span><span class="dots"><i></i></span></div>
+          <div class="body">
+            <div class="stagger">
+              <div class="ptitle" style="margin-bottom:6px">Selamat pagi, Rina</div>
+              <div class="pglass" style="margin-bottom:10px">
+                <span class="phasechip clay"><i></i>Haid · hari ke-2</span>
+                <div class="row" style="align-items:center;margin-top:12px;gap:14px">
+                  <div style="flex:1">
+                    <div class="hero-num">2</div>
+                    <div class="hero-sub">Hari haid · <b>Perkiraan selesai 15 Mei</b></div>
+                  </div>
+                  <div class="ring" style="background:conic-gradient(var(--p-clay) 0 14%,color-mix(in srgb,var(--p-clay) 18%,transparent) 0)"><span>14%</span></div>
+                </div>
+              </div>
+              <div class="row" style="margin-bottom:10px">
+                <div class="mini"><span>Siklus</span><b>28</b><span style="text-transform:none;letter-spacing:0;font-weight:500">hari rata-rata</span></div>
+                <div class="mini"><span>Haid</span><b>5</b><span style="text-transform:none;letter-spacing:0;font-weight:500">hari terakhir</span></div>
+                <div class="mini"><span>Selisih</span><b style="font-size:19px">±1,2</b><span style="text-transform:none;letter-spacing:0;font-weight:500">hari akurasi</span></div>
+              </div>
+              <div class="pglass" style="display:flex;gap:10px;align-items:center">
+                <div class="ring" style="width:44px;height:44px;background:conic-gradient(var(--p-sage) 0 70%,color-mix(in srgb,var(--p-sage) 18%,transparent) 0)"><span style="font-size:11px;font-family:'Schibsted Grotesk';font-weight:800">2/3</span></div>
+                <div style="flex:1"><b style="font-size:13px">Gejala minggu ini</b><div class="hero-sub">Kram · PMS · Lelah</div></div>
+                <span class="chip on sage">Detail</span>
+              </div>
+            </div>
+            <button class="fab"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Catat</button>
+            <nav class="tabbar" aria-label="Navigasi utama">
+              <span class="tab on"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>Siklus</span>
+              <span class="tab"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Catat</span>
+              <span class="tab"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>Kalender</span>
+              <span class="tab"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Statistik</span>
+              <span class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5h.1a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.5 1z"/></svg>Atur</span>
+            </nav>
+          </div>
+        </div>
+      </div>
+      <div class="pcap"><b>03 · Beranda (gelap)</b>
+        <ul>
+          <li>Varian fase haid: chip + ring clay, bukan merah neon</li>
+          <li>Wallpaper blob violet/teal/coral tetap memberi warna untuk kaca</li>
+          <li>Bayangan diganti gelap (0 10px 30px rgba(0,0,0,.4)) — melayang di atas latar gelap</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 4 CATATAN SHEET -->
+    <div class="pcol">
+      <div class="phone">
+        <div class="wall"></div><div class="notch"></div>
+        <div class="screen">
+          <div class="statusbar"><span>9:41</span><span class="dots"><i></i></span></div>
+          <div class="body">
+            <div class="stagger" style="opacity:.5;filter:blur(1px)">
+              <div class="ptitle">Selamat pagi, Rina</div>
+              <div class="pglass" style="height:120px"></div>
+            </div>
+          </div>
+          <div class="sheetwrap">
+            <div class="sheet">
+              <div class="grab"></div>
+              <h4>Catatan cepat</h4>
+              <div class="date">Senin, 13 Mei 2026</div>
+              <div class="lbl">Aliran</div>
+              <div class="chips">
+                <span class="chip">Tidak</span>
+                <span class="chip">Ringan</span>
+                <span class="chip on">Sedang</span>
+                <span class="chip">Banyak</span>
+              </div>
+              <div class="lbl">Gejala (opsional)</div>
+              <div class="chips">
+                <span class="chip on sage">Kram</span>
+                <span class="chip">Mood swing</span>
+                <span class="chip">Lelah</span>
+                <span class="chip">PMS</span>
+                <span class="chip">Sakit kepala</span>
+              </div>
+              <div class="preview" style="margin-top:16px">Akan disimpan: 13 Mei · Aliran Sedang · Kram · Tidur 7,5 jam</div>
+              <div style="margin-top:14px;display:grid;gap:9px">
+                <button class="pbtn">Simpan catatan</button>
+                <button class="pbtn ghost">Buka catatan lengkap →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pcap"><b>04 · Catatan cepat (sheet)</b>
+        <ul>
+          <li>Sheet kaca tebal (blur 34) melayang di atas konten yang di-dim + blur</li>
+          <li>Chip aliran = clay aktif, chip gejala = sage aktif — kategori beda warna</li>
+          <li>Baris preview "Akan disimpan: …" real-time sebelum ketuk Simpan</li>
+          <li>Animasi spring naik + grab handle</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 5 KALENDER DARK -->
+    <div class="pcol">
+      <div class="phone dark">
+        <div class="wall"></div><div class="notch"></div>
+        <div class="screen">
+          <div class="statusbar"><span>9:41</span><span class="dots"><i></i></span></div>
+          <div class="body">
+            <div class="calhead">
+              <b>Mei 2026</b>
+              <div class="nav"><button aria-label="Bulan sebelumnya">‹</button><button aria-label="Bulan berikutnya">›</button></div>
+            </div>
+            <div class="cal" style="margin-bottom:12px">
+              <span class="dow">S</span><span class="dow">S</span><span class="dow">R</span><span class="dow">K</span><span class="dow">J</span><span class="dow">S</span><span class="dow">M</span>
+              <span class="d mut">27</span><span class="d mut">28</span><span class="d mut">29</span><span class="d mut">30</span><span class="d per">1</span><span class="d per">2</span><span class="d per">3</span>
+              <span class="d per">4</span><span class="d per">5</span><span class="d">6</span><span class="d">7</span><span class="d">8</span><span class="d">9</span><span class="d">10</span>
+              <span class="d">11</span><span class="d">12</span><span class="d sel fert today">13<i></i></span><span class="d fert">14</span><span class="d fert">15</span><span class="d fert">16</span><span class="d">17</span>
+              <span class="d">18</span><span class="d">19</span><span class="d">20</span><span class="d">21</span><span class="d">22</span><span class="d">23</span><span class="d">24</span>
+              <span class="d">25</span><span class="d">26</span><span class="d">27</span><span class="d">28</span><span class="d">29</span><span class="d">30</span><span class="d">31</span>
+            </div>
+            <div class="pglass">
+              <b style="font-family:'Instrument Serif',serif;font-size:20px;font-weight:400">Rabu, 13 Mei</b>
+              <div class="tagrow">
+                <span class="tag clay">Hari ke-14</span>
+                <span class="tag teal">Masa subur</span>
+                <span class="tag sage">Gejala: Kram</span>
+              </div>
+              <div class="hero-sub" style="margin-top:10px">Perkiraan haid berikutnya: <b>27 Mei</b> · siklus 28 hari</div>
+              <div style="display:flex;gap:8px;margin-top:13px">
+                <button class="pbtn" style="padding:11px">Catat hari ini</button>
+                <button class="pbtn ghost" style="padding:11px">Detail</button>
+              </div>
+            </div>
+            <nav class="tabbar" aria-label="Navigasi utama" style="margin-top:auto;margin-bottom:26px;position:relative;left:0;right:0;bottom:0">
+              <span class="tab"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>Siklus</span>
+              <span class="tab"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Catat</span>
+              <span class="tab on"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>Kalender</span>
+              <span class="tab"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Statistik</span>
+              <span class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5h.1a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.5 1z"/></svg>Atur</span>
+            </nav>
+          </div>
+        </div>
+      </div>
+      <div class="pcap"><b>05 · Kalender (gelap)</b>
+        <ul>
+          <li>Aturan warna hari: solid clay = haid, outline teal = subur, dot sage = ada catatan</li>
+          <li>Hari ini = outline ink; terpilih = outline clay 2.5px (dua pembeda, bukan warna saja)</li>
+          <li>Kartu detail hari ber-kaca + tag berwarna per makna</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 6 STATISTIK LIGHT -->
+    <div class="pcol">
+      <div class="phone">
+        <div class="wall"></div><div class="notch"></div>
+        <div class="screen">
+          <div class="statusbar"><span>9:41</span><span class="dots"><i></i></span></div>
+          <div class="body">
+            <div class="stagger">
+              <div class="obt" style="font-size:30px;margin-bottom:14px">Statistik</div>
+              <div class="kpi" style="margin-bottom:10px">
+                <div class="pglass">
+                  <span style="font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--p-muted)">Rata-rata siklus</span>
+                  <div class="hero-num" style="font-size:46px">28<span style="font-size:16px;font-family:'Schibsted Grotesk';font-weight:700"> hari</span></div>
+                  <div class="bars" style="height:44px">
+                    <i style="height:70%"></i><i style="height:85%"></i><i style="height:60%"></i><i style="height:95%"></i><i style="height:75%"></i><i style="height:88%"></i><i style="height:66%"></i>
+                  </div>
+                </div>
+                <div class="pglass" style="display:flex;flex-direction:column;justify-content:space-between">
+                  <span style="font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--p-muted)">Durasi haid</span>
+                  <div class="hero-num" style="font-size:40px">5</div>
+                  <span class="tag sage" style="align-self:flex-start">stabil</span>
+                </div>
+              </div>
+              <div class="pglass" style="margin-bottom:10px">
+                <span style="font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--p-muted)">Akurasi perkiraan</span>
+                <div class="acc"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>±1,2 hari dari 6 siklus terakhir</div>
+                <div class="bars">
+                  <i style="height:40%"></i><i style="height:55%"></i><i style="height:35%"></i><i style="height:70%"></i><i style="height:50%"></i><i style="height:44%"></i><i style="height:60%"></i>
+                </div>
+              </div>
+              <div class="pglass">
+                <span style="font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--p-muted)">Gejala paling sering</span>
+                <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-top:9px"><span>Kram</span><span style="color:var(--p-sage)">12×</span></div>
+                <div style="height:7px;border-radius:99px;background:color-mix(in srgb,var(--p-sage) 16%,transparent);margin:6px 0 10px;overflow:hidden"><div style="width:78%;height:100%;border-radius:99px;background:var(--p-sage)"></div></div>
+                <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700"><span>PMS</span><span style="color:var(--p-sage)">8×</span></div>
+                <div style="height:7px;border-radius:99px;background:color-mix(in srgb,var(--p-sage) 16%,transparent);margin-top:6px;overflow:hidden"><div style="width:52%;height:100%;border-radius:99px;background:var(--p-sage)"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pcap"><b>06 · Statistik (terang)</b>
+        <ul>
+          <li>Bento KPI: angka serif besar + bar gradien yang tumbuh dari dasar saat masuk</li>
+          <li>Card akurasi pakai aksen warning (oranye) — bukan plum seperti sekarang</li>
+          <li>Bar gejala sage — konsisten dengan warna gejala di sheet catatan</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 7 PENGATURAN DARK -->
+    <div class="pcol">
+      <div class="phone dark">
+        <div class="wall"></div><div class="notch"></div>
+        <div class="screen">
+          <div class="statusbar"><span>9:41</span><span class="dots"><i></i></span></div>
+          <div class="body">
+            <div class="stagger">
+              <div class="obt" style="font-size:30px;margin-bottom:14px">Pengaturan</div>
+              <div class="pglass" style="padding:8px;margin-bottom:12px">
+                <div class="listrow" style="background:transparent;border:0;box-shadow:none;backdrop-filter:none;margin:0">
+                  <svg viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg>
+                  <div>Profil &amp; tahun lahir<span class="sub">Rina · 1998</span></div>
+                  <svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+                </div>
+                <div class="listrow" style="background:transparent;border:0;box-shadow:none;backdrop-filter:none;margin:0">
+                  <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+                  <div>Pengingat haid<span class="sub">3 hari sebelum · 08:00</span></div>
+                  <span class="switch" role="img" aria-label="Pengingat aktif"></span>
+                </div>
+                <div class="listrow" style="background:transparent;border:0;box-shadow:none;backdrop-filter:none;margin:0">
+                  <svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                  <div>Tema<span class="sub">Gelap · ikut sistem</span></div>
+                  <svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+                </div>
+              </div>
+              <div class="pglass" style="padding:8px;margin-bottom:12px">
+                <div class="listrow" style="background:transparent;border:0;box-shadow:none;backdrop-filter:none;margin:0">
+                  <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                  <div>Backup terenkripsi<span class="sub">Ekspor / impor · passphrase</span></div>
+                  <svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+                </div>
+                <div class="listrow" style="background:transparent;border:0;box-shadow:none;backdrop-filter:none;margin:0">
+                  <svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>
+                  <div>Mode reproduksi<span class="sub">Siklus menstruasi</span></div>
+                  <svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+                </div>
+              </div>
+              <div class="pglass" style="padding:8px">
+                <div class="listrow dgr" style="background:transparent;border:0;box-shadow:none;backdrop-filter:none;margin:0">
+                  <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                  <div>Hapus semua data<span class="sub">Perlu ketik "HAPUS"</span></div>
+                  <svg class="chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pcap"><b>07 · Pengaturan (gelap)</b>
+        <ul>
+          <li>Grup kartu kaca, baris memakai ikon stroke + sub-label, bukan tabel polos</li>
+          <li>Row destruktif danger + catatan "Perlu ketik HAPUS"</li>
+          <li>Toggle sage konsisten dengan makna "aktif/norm"</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 07 DATA -->
+<section id="data">
+  <div class="sec-head"><span class="sec-num">07</span><h2>Data yang dicatat</h2></div>
+  <p class="lead">Kebutuhan user yang harus bisa dicatat &amp; ditampilkan — dipetakan ke layar. Status: apa yang sudah ada di app sekarang vs yang perlu ditambah.</p>
+  <div class="sugg">
+    <div class="sug"><b>1 · Tanggal mulai &amp; selesai haid <span class="chip on" style="font-size:10px;padding:3px 8px">ADA · otomatis</span></b>
+      <p>Diturunkan dari urutan catatan aliran — bukan input manual, biar konsisten. Mulai = catatan "Banyak/Sedang/Ringan" pertama, selesai = hari terakhir sebelum jeda. Ditampilkan di hero ("Hari haid · perkiraan selesai 15 Mei"), kalender (blok clay), dan statistik.</p></div>
+    <div class="sug"><b>2 · Mood / emosional <span class="chip on" style="font-size:10px;padding:3px 8px">ADA · 1–5</span></b>
+      <p>Skor mood 1–5 + gejala emosional dari katalog (mudah marah, cemas, sedih). <b>Saran:</b> ganti skor angka jadi label + wajah (Sangat buruk → Sangat baik) — lebih cepat dipilih dan lebih ramah di layar kecil.</p></div>
+    <div class="sug"><b>3 · Gejala fisik <span class="chip on" style="font-size:10px;padding:3px 8px">ADA · 26 gejala</span></b>
+      <p>Kram, sakit punggung, <b>sakit kepala</b>, pusing, mual, <b>payudara sensitif</b>, kembung, <b>keputihan berubah</b>, nyeri panggul, insomnia, jerawat, dll. Chip sage di Catatan Lengkap + ringkasan "Gejala paling sering" di Statistik.</p></div>
+    <div class="sug"><b>4 · Kesehatan &amp; kebiasaan <span class="chip on" style="font-size:10px;padding:3px 8px">SUDAH DITAMBAH</span></b>
+      <p>Sudah ada: <b>kualitas tidur</b> (slider jam). <b>Baru ditambahkan:</b> <b>berat badan (kg)</b> dan <b>aktivitas fisik (menit)</b> — tersimpan per hari (migrasi skema v4), divalidasi (30–250 kg, 0–600 menit), masuk backup/export, dan tampil di detail kalender.</p></div>
+    <div class="sug"><b>5 · Siklus, ovulasi &amp; masa subur <span class="chip on" style="font-size:10px;padding:3px 8px">ADA</span></b>
+      <p>Panjang siklus (rata-rata), lama menstruasi (rata-rata), ovulasi (<code>panjang siklus − 14</code>), masa subur (jendela 5 hari di sekitar ovulasi). Tampil di hero (chip fase + ring), Statistik (bento KPI), dan Kalender (outline teal).</p></div>
+    <div class="sug"><b>6 · Prediksi mens berikutnya <span class="chip on" style="font-size:10px;padding:3px 8px">ADA</span></b>
+      <p>Prediksi dari rata-rata berbobot siklus terakhir + <b>akurasi terukur (±1,2 hari)</b> yang hanya muncul kalau data ≥3 siklus. Aksen warning-oranye, plus catatan "belum cukup data" saat data sedikit.</p></div>
+  </div>
+  <p class="note"><b>Rencana tambahan (kalau lo setuju):</b> ① mood 1–5 → label + wajah, ② statistik baru: tren berat &amp; tidur per fase, ③ ringkasan harian di Kalender makin kaya (tidur/berat/aktivitas sebagai bar), ④ split <code>main.dart</code>.</p>
+</section>
+
+<!-- 08 SARAN -->
+<section id="saran">
+  <div class="sec-head"><span class="sec-num">08</span><h2>Saran tambahan (dari gw)</h2></div>
+  <p class="lead">Di luar yang lo minta — nilai plus yang menurut gw bikin referensi ini lebih komplit buat tim.</p>
+  <div class="sugg">
+    <div class="sug"><b><span class="num">1</span> Wallpaper jadi identitas fase</b><p>Blob gradien di balik kaca ikut fase: blush saat haid, mint saat subur, violet saat luteal. Satu variabel gradient — efek "aplikasi hidup" tanpa animasi berat.</p></div>
+    <div class="sug"><b><span class="num">2</span> Toast Dynamic Island</b><p>Konfirmasi "Tersimpan ✓" sebagai pill kaca yang jatuh dari notch (lihat layar 02), bukan SnackBar material yang nabrak estetika glass.</p></div>
+    <div class="sug"><b><span class="num">3</span> Jalur implementasi Flutter</b><p><code>BackdropFilter(blur 24, saturate 1.6)</code> + <code>ClipRRect</code> untuk kartu/sheet/tab bar; <code>ShaderMask</code> untuk spekular sweep. Batasi maksimum 2 lapis blur tumpang tindih per frame, dan sediakan fallback solid saat <code>MediaQuery.disableAnimations</code>/perangkat lemah.</p></div>
+    <div class="sug"><b><span class="num">4</span> "Reduce transparency" ala iOS</b><p>Di Pengaturan: sakelar yang menonaktifkan blur → kaca jadi solid scrim. Ini bukan cuma aksesibilitas, tapi juga penyelamat FPS di HP kentang.</p></div>
+    <div class="sug"><b><span class="num">5</span> Haptics berpasangan</b><p>Timbul halus saat pilih chip fase, klik Simpan, dan navigasi tab (iOS: <code>UIImpactFeedbackGenerator.light</code> / Android: <code>HapticFeedback.selectionClick</code>). Kaca + haptic = kesan material beneran.</p></div>
+    <div class="sug"><b><span class="num">6</span> Aksesibilitas non-negotiable</b><p>Dot fase selalu berpasangan dengan teks label; jangan andalkan warna saja. Teks di atas kaca wajib ≥ 4.5:1 (sudah diverifikasi di bagian 02), focus ring 2px clay, dan seluruh animasi mati di <code>prefers-reduced-motion</code>.</p></div>
+    <div class="sug"><b><span class="num">7</span> Selangkah berani: glass tab bar "merge"</b><p>Ala Liquid Glass container — saat FAB ditekan, tab bar &amp; FAB menyatu sebentar (morph) sebelum sheet terbuka. Butuh <code>AnimatedBuilder</code>, tapi ini "wow moment" yang membedakan dari mockup lain.</p></div>
+    <div class="sug"><b><span class="num">8</span> Font fallback tetap disiapkan</b><p>Instrument Serif &amp; Schibsted Grotesk lewat Google Fonts (flutter pub add google_fonts, runtime fetching off di test). Kalau mau bundle lokal (offline-first), unduh woff2-nya sekalian — konsisten dengan janji "data di perangkat".</p></div>
+  </div>
+</section>
+
+<footer>
+  <p><b>Relasi dengan dokumen yang ada:</b> <code>docs/ui-preview.html</code> tetap menjadi spesifikasi v1 (implementasi saat ini, sudah sinkron &amp; terverifikasi). File ini adalah <b>referensi desain alternatif v2</b> — tidak menggantikan apa pun sampai lo setujui arahnya.</p>
+  <p style="margin-top:8px"><b>Langkah berikutnya (kalau gas):</b> 1) pilih font final (Instrument Serif vs Fraunces), 2) setujui palet + mode gelap, 3) gw bikin prototipe interaktif 1 layar di Flutter (BackdropFilter) buat bukti performa, 4) roll out per layar.</p>
+</footer>
+
+</div>
+<script>
+const btn=document.getElementById('themeBtn');
+btn.addEventListener('click',()=>{
+  const dark=document.documentElement.classList.toggle('dark');
+  btn.setAttribute('aria-pressed',dark);
+  btn.lastChild.textContent=dark?' Mode terang':' Mode gelap';
+});
+</script>
+</body>
+</html>

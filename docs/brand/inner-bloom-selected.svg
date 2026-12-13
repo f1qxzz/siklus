@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Selected Inner Bloom app icon</title>
+  <desc id="desc">A soft green app tile with a warm inner bloom mark and a coral center.</desc>
+  <rect width="512" height="512" rx="128" fill="#78927D"/>
+  <path d="M256 94c37 57 102 91 102 166 0 57-45 102-102 102s-102-45-102-102c0-75 65-109 102-166Z" fill="#FFF7EC"/>
+  <path d="M256 145c19 34 52 56 52 101 0 29-23 52-52 52s-52-23-52-52c0-45 33-67 52-101Z" fill="#D78B7C"/>
+  <circle cx="256" cy="244" r="18" fill="#78927D"/>
+</svg>
